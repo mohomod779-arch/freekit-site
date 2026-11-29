@@ -4,15 +4,30 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        (function () {
+            var L = 'ar';
+            try {
+                var q = new URLSearchParams(location.search).get('lang');
+                var s = null; try { s = localStorage.getItem('fk_lang'); } catch (e) { }
+                if (q === 'ar' || q === 'en') L = q;
+                else if (s === 'ar' || s === 'en') L = s;
+            } catch (e) { }
+            var h = document.documentElement;
+            h.lang = L; h.dir = (L === 'ar' ? 'rtl' : 'ltr'); h.setAttribute('data-lang', L);
+            window.__fkTitles = { ar: 'FreeKit | مجلس كلود: خمس وكلاء يهاجمون فكرتك قبل ما تقرر', en: 'FreeKit | LLM Council: five agents attack your idea before you decide' };
+            document.addEventListener('DOMContentLoaded', function () { document.title = window.__fkTitles[L]; });
+        })();
+    </script>
     <title>FreeKit | مجلس كلود: خمس وكلاء يهاجمون فكرتك قبل ما تقرر</title>
-    <meta name="description" content="مهارة LLM Council لكلود: تحوّل سؤالك لخمس آراء من زوايا مختلفة، يقيّمون بعض بدون أسماء، ورئيس المجلس يطلعلك قرار واحد وخطوة وحدة. جملة التنصيب جاهزة للنسخ.">
+    <meta name="description" content="مهارة LLM Council لكلود: تحوّل سؤالك لخمس آراء من زوايا مختلفة، يقيّمون بعض بدون أسماء، ورئيس المجلس يطلعلك قرار واحد وخطوة وحدة. جملة التنصيب جاهزة للنسخ. English + العربية.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://freekit.me/council.html">
-    <meta property="og:title" content="FreeKit | مجلس كلود: خمس وكلاء يهاجمون فكرتك قبل ما تقرر">
-    <meta property="og:description" content="مهارة LLM Council لكلود: تحوّل سؤالك لخمس آراء من زوايا مختلفة، يقيّمون بعض بدون أسماء، ورئيس المجلس يطلعلك قرار واحد وخطوة وحدة. جملة التنصيب جاهزة للنسخ.">
+    <meta property="og:title" content="FreeKit | مجلس كلود · LLM Council: five agents attack your idea">
+    <meta property="og:description" content="مهارة LLM Council لكلود: خمس آراء، تقييم بدون أسماء، وقرار واحد. / A Claude skill: five advisors, anonymous peer review, one verdict. Copy-paste install. English + العربية.">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="FreeKit | مجلس كلود: خمس وكلاء يهاجمون فكرتك قبل ما تقرر">
-    <meta name="twitter:description" content="مهارة LLM Council لكلود: تحوّل سؤالك لخمس آراء من زوايا مختلفة، يقيّمون بعض بدون أسماء، ورئيس المجلس يطلعلك قرار واحد وخطوة وحدة. جملة التنصيب جاهزة للنسخ.">
+    <meta name="twitter:title" content="FreeKit | مجلس كلود · LLM Council: five agents attack your idea">
+    <meta name="twitter:description" content="مهارة LLM Council لكلود: خمس آراء، تقييم بدون أسماء، وقرار واحد. / A Claude skill: five advisors, anonymous peer review, one verdict. English + العربية.">
     <link rel="canonical" href="https://freekit.me/council.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,27 +37,23 @@
         <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%23060A14"/><text x="50" y="68" font-size="52" font-family="monospace" font-weight="bold" fill="%2335D6E8" text-anchor="middle">F</text></svg>'>
 
 <style>
-.brandrow{flex-wrap:wrap}.brandrow nav{flex-wrap:wrap;row-gap:0;max-width:100%}
+html[data-lang="en"] [lang="ar"], html[data-lang="ar"] [lang="en"]{display:none !important}
+.lang-btn{font-family:var(--font-mono),'IBM Plex Sans Arabic',sans-serif;font-size:13.5px;border:1px solid rgba(53,214,232,.45);border-radius:999px;padding:4px 14px;color:var(--accent);background:transparent;cursor:pointer}
+.lang-btn:hover{background:rgba(53,214,232,.08)}
+html[dir="ltr"] body{font-family:var(--font-sans, 'IBM Plex Sans Arabic'),system-ui,sans-serif}
+.brandrow{flex-wrap:wrap}.brandrow nav{flex-wrap:wrap;row-gap:0;max-width:100%;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chips a{border:var(--hair);border-radius:999px;padding:6px 16px;font-size:14.5px;color:var(--muted);background:var(--bg-soft)}
 .chips a:hover{color:var(--accent);border-color:rgba(53,214,232,.4)}
 .gsteps{grid-template-columns:minmax(0,1fr);list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:20px}
-.gsteps>li{min-width:0;overflow-wrap:anywhere;counter-increment:s;position:relative;padding:16px 62px 18px 16px;border:var(--hair);border-radius:var(--radius);background:var(--bg-soft)}
-.gsteps>li::before{content:counter(s);position:absolute;right:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--font-mono);font-weight:700;display:grid;place-items:center}
+.gsteps>li{min-width:0;overflow-wrap:anywhere;counter-increment:s;position:relative;padding:16px 16px 18px;padding-inline-start:62px;border:var(--hair);border-radius:var(--radius);background:var(--bg-soft)}
+.gsteps>li::before{content:counter(s);position:absolute;inset-inline-start:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--font-mono);font-weight:700;display:grid;place-items:center}
 .gsteps h4{font-size:17.5px;font-weight:600;margin-bottom:4px}
 .gsteps p{color:var(--muted);font-size:15.5px}
 .gsteps .cmd{margin-top:10px}
 .glbl{margin-top:12px;font-size:13.5px;color:var(--accent);font-family:var(--font-mono);letter-spacing:.02em}
-.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}
-.pick>div{min-width:0;overflow-wrap:anywhere;border:var(--hair);border-radius:var(--radius);background:var(--bg-soft);padding:16px 18px}
-.pick h3{font-size:18px;margin-bottom:2px;color:var(--accent)}
-.pick .for{color:var(--text);font-size:15.5px}
-.pick .pmeta{color:var(--muted);font-size:14.5px;margin-top:4px}
-.pick .rec{display:inline-block;margin-inline-start:8px;font-size:12.5px;border:1px solid rgba(53,214,232,.45);border-radius:999px;padding:0 10px;color:var(--accent)}
 .tool-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tool-h a{font-family:var(--font-mono);font-size:13.5px;color:var(--accent)}
-.gloss dt{color:var(--accent);font-weight:600;margin-top:14px}
-.gloss dd{color:var(--muted);font-size:15.5px}
 .notes{list-style:none;display:grid;gap:10px;margin-top:18px}
 .notes li{border-inline-start:3px solid rgba(53,214,232,.5);padding:4px 14px;color:var(--muted);font-size:15.5px}
 .notes b{color:var(--text)}
@@ -69,7 +80,7 @@
 </head>
 
 <body>
-    <a class="skip" href="#install">تخطى للتنصيب</a>
+    <a class="skip" href="#install"><span lang="ar">تخطى للتنصيب</span><span lang="en">Skip to install</span></a>
     <header>
         <div class="topline">
             <span class="mono"><span>LLM COUNCIL</span><span>v1.0</span></span>
@@ -78,74 +89,98 @@
         </div>
         <div class="wrap brandrow">
             <a class="wordmark" href="/">FreeKit<span class="sq" aria-hidden="true"></span></a>
-            <nav aria-label="التنقل الرئيسي">
-                <a href="index.html">الرئيسية</a>
-                <a href="tools.html">الأدوات</a>
-                <a href="skills.html">دليل السكلات</a>
-                <a href="council.html" class="active">مجلس كلود</a>
-                <a href="https://www.instagram.com/freekit2?igsi=MTd0MGFwcDRiYTl2cQ==" target="_blank" rel="noopener">تابعنا ↗</a>
+            <nav aria-label="Main">
+                <a href="index.html" lang="ar">الرئيسية</a>
+                <a href="tools.html" lang="ar">الأدوات</a>
+                <a href="skills.html" lang="ar">دليل السكلات</a>
+                <a href="council.html" class="active" lang="ar">مجلس كلود</a>
+                <a href="https://www.instagram.com/freekit2?igsi=MTd0MGFwcDRiYTl2cQ==" target="_blank" rel="noopener" lang="ar">تابعنا ↗</a>
+                <a href="https://www.instagram.com/mohammed.sadiq.ai/" target="_blank" rel="noopener" lang="en">Follow ↗</a>
+                <button class="lang-btn" id="langBtn" type="button"><span lang="en">العربية</span><span lang="ar">English</span></button>
             </nav>
         </div>
     </header>
     <main>
         <section class="hero wrap">
-            <h1>مجلس كلود: <em>خمس وكلاء يهاجمون فكرتك</em> قبل ما تقرر</h1>
-            <p class="sub">تسأل كلود سؤال، يطلعلك جواب واحد. ممكن يكون ممتاز وممكن عادي، وما عندك طريقة تعرف لأنك شفت زاوية وحدة. مهارة <bdi>LLM Council</bdi> تحوّل سؤالك لخمس آراء من زوايا مختلفة، يقيّمون بعض بدون أسماء، وبعدين رئيس المجلس يطلعلك قرار واحد وخطوة وحدة.</p>
-            <nav class="chips" aria-label="أقسام الصفحة">
-                <a href="#install">١ التنصيب</a><a href="#use">٢ التشغيل</a><a href="#five">الوكلاء الخمسة</a><a href="#how">شلون يشتغل</a><a href="#example">مثال حقيقي</a><a href="#notes">ملاحظات</a>
+            <h1 lang="ar">مجلس كلود: <em>خمس وكلاء يهاجمون فكرتك</em> قبل ما تقرر</h1>
+            <h1 lang="en">LLM Council: <em>five agents attack your idea</em> before you decide</h1>
+            <p class="sub" lang="ar">تسأل كلود سؤال، يطلعلك جواب واحد. ممكن يكون ممتاز وممكن عادي، وما عندك طريقة تعرف لأنك شفت زاوية وحدة. مهارة <bdi>LLM Council</bdi> تحوّل سؤالك لخمس آراء من زوايا مختلفة، يقيّمون بعض بدون أسماء، وبعدين رئيس المجلس يطلعلك قرار واحد وخطوة وحدة.</p>
+            <p class="sub" lang="en">You ask Claude a question and get one answer. It might be great, it might be average, and you can't tell, because you only saw one angle. The <bdi>LLM Council</bdi> skill turns your question into five opinions from different angles, has them rate each other anonymously, and then a chairman gives you one decision and one next step.</p>
+            <nav class="chips" aria-label="Sections">
+                <a href="#install" lang="ar">١ التنصيب</a><a href="#use" lang="ar">٢ التشغيل</a><a href="#five" lang="ar">الوكلاء الخمسة</a><a href="#how" lang="ar">شلون يشتغل</a><a href="#example" lang="ar">مثال حقيقي</a><a href="#notes" lang="ar">ملاحظات</a>
+                <a href="#install" lang="en">1 Install</a><a href="#use" lang="en">2 Use</a><a href="#five" lang="en">The five advisors</a><a href="#how" lang="en">How it works</a><a href="#example" lang="en">Real example</a><a href="#notes" lang="en">Notes</a>
             </nav>
         </section>
 
         <section class="wrap sec" id="install">
-            <div class="sec-head"><h2>١. التنصيب: جملة وحدة</h2><p class="sec-sub">ما تحتاج طرفية. يشتغل بـ<bdi>Claude Code</bdi> وبـ<bdi>Claude Cowork</bdi> (claude.ai) حسب صفحة المهارة.</p></div>
-            <ol class="gsteps"><li><h4>افتح محادثة جديدة مع كلود والصق هالجملة</h4><p>انسخها بالزر وارسلها مثل ما هي. كلود يجيب ملف المهارة من GitHub ويحطه بمكانه.</p><button class="cmd" data-cmd="Please install this Claude skill for me. The SKILL.md file lives in this GitHub repo: https://github.com/aiwithremy/claude-skills-llm-council&#10;&#10;Set it up so I can start using it. Walk me through anything you need from me."><span class="txt"><bdi>Please install this Claude skill for me. The SKILL.md file lives in this GitHub repo: https://github.com/aiwithremy/claude-skills-llm-council<br><br>Set it up so I can start using it. Walk me through anything you need from me.</bdi></span><span class="cp">COPY</span></button><p class="result">إذا ما گدر ينصّبها تلقائياً (بعض الإعدادات تحتاج رفع يدوي)، يگلك بالضبط وين تضغط.</p></li>
-<li><h4>طريقة ثانية إذا الأولى ما زبطت</h4><p>افتح ملف <a href="https://github.com/aiwithremy/claude-skills-llm-council/blob/main/SKILL.md" target="_blank" rel="noopener"><bdi>SKILL.md</bdi> ↗</a>، نزّله لجهازك من زر التحميل، وبعدين الصق لكلود:</p><button class="cmd" data-cmd="I just downloaded a file called SKILL.md for the LLM Council skill. Can you install it for me? Walk me through wherever you need me to put it."><span class="txt"><bdi>I just downloaded a file called SKILL.md for the LLM Council skill. Can you install it for me? Walk me through wherever you need me to put it.</bdi></span><span class="cp">COPY</span></button></li></ol>
+            <div class="sec-head"><h2 lang="ar">١. التنصيب: جملة وحدة</h2><h2 lang="en">1. Install: one sentence</h2><p class="sec-sub" lang="ar">ما تحتاج طرفية. يشتغل بـ<bdi>Claude Code</bdi> وبـ<bdi>Claude Cowork</bdi> (claude.ai) حسب صفحة المهارة.</p><p class="sec-sub" lang="en">No terminal needed. Works in <bdi>Claude Code</bdi> and <bdi>Claude Cowork</bdi> (claude.ai), according to the skill's page.</p></div>
+            <ol class="gsteps"><li><h4 lang="ar">افتح محادثة جديدة مع كلود والصق هالجملة</h4><h4 lang="en">Open a new chat with Claude and paste this sentence</h4><p lang="ar">انسخها بالزر وارسلها مثل ما هي. كلود يجيب ملف المهارة من GitHub ويحطه بمكانه.</p><p lang="en">Copy it with the button and send it as it is. Claude fetches the skill file from GitHub and puts it in place.</p><button class="cmd" data-cmd="Please install this Claude skill for me. The SKILL.md file lives in this GitHub repo: https://github.com/aiwithremy/claude-skills-llm-council&#10;&#10;Set it up so I can start using it. Walk me through anything you need from me."><span class="txt"><bdi>Please install this Claude skill for me. The SKILL.md file lives in this GitHub repo: https://github.com/aiwithremy/claude-skills-llm-council<br><br>Set it up so I can start using it. Walk me through anything you need from me.</bdi></span><span class="cp">COPY</span></button><p class="result" lang="ar">إذا ما گدر ينصّبها تلقائياً (بعض الإعدادات تحتاج رفع يدوي)، يگلك بالضبط وين تضغط.</p><p class="result" lang="en">If it can't install it automatically (some setups need a manual upload), it tells you exactly where to click.</p></li>
+<li><h4 lang="ar">طريقة ثانية إذا الأولى ما زبطت</h4><h4 lang="en">A second way if the first one didn't work</h4><p lang="ar">افتح ملف <a href="https://github.com/aiwithremy/claude-skills-llm-council/blob/main/SKILL.md" target="_blank" rel="noopener"><bdi>SKILL.md</bdi> ↗</a>، نزّله لجهازك من زر التحميل، وبعدين الصق لكلود:</p><p lang="en">Open the <a href="https://github.com/aiwithremy/claude-skills-llm-council/blob/main/SKILL.md" target="_blank" rel="noopener"><bdi>SKILL.md</bdi> ↗</a> file, download it with the download button, then paste this to Claude:</p><button class="cmd" data-cmd="I just downloaded a file called SKILL.md for the LLM Council skill. Can you install it for me? Walk me through wherever you need me to put it."><span class="txt"><bdi>I just downloaded a file called SKILL.md for the LLM Council skill. Can you install it for me? Walk me through wherever you need me to put it.</bdi></span><span class="cp">COPY</span></button></li></ol>
         </section>
 
         <section class="wrap sec" id="use">
-            <div class="sec-head"><h2>٢. التشغيل</h2><p class="sec-sub">بعد التنصيب، بأي محادثة اكتب وحدة من هالعبارات وبعدها سؤالك.</p></div>
-            <ol class="gsteps"><li><h4>العبارة الأساسية</h4><button class="cmd" data-cmd="council this"><span class="txt"><bdi>council this</bdi></span><span class="cp">COPY</span></button><p class="glbl">مثال كامل</p><button class="cmd" data-cmd="council this: أترك وظيفتي وأفتح متجر ملابس على إنستغرام؟"><span class="txt"><bdi>council this: أترك وظيفتي وأفتح متجر ملابس على إنستغرام؟</bdi></span><span class="cp">COPY</span></button></li>
-<li><h4>عبارات ثانية تشغّله</h4><button class="cmd" data-cmd="run the council on"><span class="txt"><bdi>run the council on</bdi></span><span class="cp">COPY</span></button><button class="cmd" data-cmd="pressure-test this"><span class="txt"><bdi>pressure-test this</bdi></span><span class="cp">COPY</span></button><button class="cmd" data-cmd="stress-test this"><span class="txt"><bdi>stress-test this</bdi></span><span class="cp">COPY</span></button><button class="cmd" data-cmd="war room this"><span class="txt"><bdi>war room this</bdi></span><span class="cp">COPY</span></button><p class="result">النتيجة: كلود يشغّل الخمس وكلاء، وبعدها التقييم بدون أسماء، وبالأخير حكم رئيس المجلس.</p></li></ol>
+            <div class="sec-head"><h2 lang="ar">٢. التشغيل</h2><h2 lang="en">2. Run it</h2><p class="sec-sub" lang="ar">بعد التنصيب، بأي محادثة اكتب وحدة من هالعبارات وبعدها سؤالك.</p><p class="sec-sub" lang="en">After installing, in any chat type one of these phrases, then your question.</p></div>
+            <ol class="gsteps"><li><h4 lang="ar">العبارة الأساسية</h4><h4 lang="en">The main phrase</h4><button class="cmd" data-cmd="council this"><span class="txt"><bdi>council this</bdi></span><span class="cp">COPY</span></button><p class="glbl" lang="ar">مثال كامل</p><p class="glbl" lang="en">Full example</p><button class="cmd" lang="ar" data-cmd="council this: أترك وظيفتي وأفتح متجر ملابس على إنستغرام؟"><span class="txt"><bdi>council this: أترك وظيفتي وأفتح متجر ملابس على إنستغرام؟</bdi></span><span class="cp">COPY</span></button><button class="cmd" lang="en" data-cmd="council this: Should I quit my job and open a clothing store on Instagram?"><span class="txt"><bdi>council this: Should I quit my job and open a clothing store on Instagram?</bdi></span><span class="cp">COPY</span></button></li>
+<li><h4 lang="ar">عبارات ثانية تشغّله</h4><h4 lang="en">Other phrases that trigger it</h4><button class="cmd" data-cmd="run the council on"><span class="txt"><bdi>run the council on</bdi></span><span class="cp">COPY</span></button><button class="cmd" data-cmd="pressure-test this"><span class="txt"><bdi>pressure-test this</bdi></span><span class="cp">COPY</span></button><button class="cmd" data-cmd="stress-test this"><span class="txt"><bdi>stress-test this</bdi></span><span class="cp">COPY</span></button><button class="cmd" data-cmd="war room this"><span class="txt"><bdi>war room this</bdi></span><span class="cp">COPY</span></button><p class="result" lang="ar">النتيجة: كلود يشغّل الخمس وكلاء، وبعدها التقييم بدون أسماء، وبالأخير حكم رئيس المجلس.</p><p class="result" lang="en">Result: Claude runs the five advisors, then the anonymous review, then the chairman's verdict.</p></li></ol>
         </section>
 
         <section class="wrap sec" id="five">
-            <div class="sec-head"><h2>الوكلاء الخمسة</h2><p class="sec-sub">مو وظائف، هي طرق تفكير تتصادم ويه بعض: المعارض ضد الموسّع، واللي يرجع للأساس ضد المنفّذ، والغريب بالنص يخلي الكل صادقين.</p></div>
-            <div class="adv">
+            <div class="sec-head"><h2 lang="ar">الوكلاء الخمسة</h2><h2 lang="en">The five advisors</h2><p class="sec-sub" lang="ar">مو وظائف، هي طرق تفكير تتصادم ويه بعض: المعارض ضد الموسّع، واللي يرجع للأساس ضد المنفّذ، والغريب بالنص يخلي الكل صادقين.</p><p class="sec-sub" lang="en">Not job titles, but ways of thinking that collide: the Contrarian against the Expansionist, First Principles against the Executor, and the Outsider in the middle keeping everyone honest.</p></div>
+            <div class="adv" lang="ar">
 <div><h3>المعارض<bdi>Contrarian</bdi></h3><p>يدوّر شنو راح يفشّل فكرتك. يفترض بيها غلطة قاتلة ويحاول يلگاها. مو متشائم، بس هو الصديق اللي يسألك الأسئلة اللي تتهرب منها.</p></div>
 <div><h3>اللي يرجع للأساس<bdi>First Principles</bdi></h3><p>ينسى السؤال الظاهري ويسألك: شنو المشكلة اللي تحلها أصلاً؟ أحياناً أفيد جواب بالمجلس هو «انت دتسأل السؤال الغلط».</p></div>
 <div><h3>الموسّع<bdi>Expansionist</bdi></h3><p>يدوّر على الفرصة الأكبر اللي الكل مفوّتها: شنو ممكن يصير أكبر؟ وشنو الشي اللي انت مقلّل من قيمته؟</p></div>
 <div><h3>الغريب<bdi>Outsider</bdi></h3><p>ما يعرف عنك ولا عن مجالك أي شي، فيشوف الواضح اللي انت تعودت عليه وصار ما تلاحظه.</p></div>
 <div><h3>المنفّذ<bdi>Executor</bdi></h3><p>يهمه بس: هل ينسوّى، وشنو أسرع طريق؟ يسألك: زين، شنو تسوي باچر الصبح؟</p></div>
             </div>
+            <div class="adv" lang="en">
+<div><h3>The Contrarian</h3><p>Looks for what will make your idea fail. Assumes it has a fatal flaw and tries to find it. Not a pessimist, just the friend who asks the questions you've been avoiding.</p></div>
+<div><h3>First Principles</h3><p>Ignores the surface question and asks: what problem are you actually solving? Sometimes the most useful answer the council gives is «you're asking the wrong question».</p></div>
+<div><h3>The Expansionist</h3><p>Hunts for the bigger opportunity everyone missed: what could this become? What are you undervaluing?</p></div>
+<div><h3>The Outsider</h3><p>Knows nothing about you or your field, so sees the obvious thing you've gotten used to and stopped noticing.</p></div>
+<div><h3>The Executor</h3><p>Only cares about one thing: can it be done, and what's the fastest path? Asks: fine, what do you do tomorrow morning?</p></div>
+            </div>
         </section>
 
         <section class="wrap sec" id="how">
-            <div class="sec-head"><h2>شلون يشتغل؟</h2><p class="sec-sub">نفس طريقة أندريه كارباثي بمشروع <a href="https://github.com/karpathy/llm-council" target="_blank" rel="noopener"><bdi>karpathy/llm-council</bdi> ↗</a>، بس داخل كلود بوكلاء فرعيين بدل نماذج مختلفة.</p></div>
-            <ol class="gsteps"><li><h4>يرتّب سؤالك</h4><p>يقرا بسرعة الملفات اللي عندك بالمجلد (مثل ملف CLAUDE.md أو مجلد memory) حتى يفهم وضعك، ويكتب السؤال بشكل واضح.</p></li>
+            <div class="sec-head"><h2 lang="ar">شلون يشتغل؟</h2><h2 lang="en">How does it work?</h2><p class="sec-sub" lang="ar">نفس طريقة أندريه كارباثي بمشروع <a href="https://github.com/karpathy/llm-council" target="_blank" rel="noopener"><bdi>karpathy/llm-council</bdi> ↗</a>، بس داخل كلود بوكلاء فرعيين بدل نماذج مختلفة.</p><p class="sec-sub" lang="en">The same method as Andrej Karpathy's <a href="https://github.com/karpathy/llm-council" target="_blank" rel="noopener"><bdi>karpathy/llm-council</bdi> ↗</a> project, but inside Claude with sub-agents instead of different models.</p></div>
+            <ol class="gsteps" lang="ar"><li><h4>يرتّب سؤالك</h4><p>يقرا بسرعة الملفات اللي عندك بالمجلد (مثل ملف CLAUDE.md أو مجلد memory) حتى يفهم وضعك، ويكتب السؤال بشكل واضح.</p></li>
 <li><h4>خمس وكلاء بنفس الوقت</h4><p>كل وكيل يجاوب من زاويته، وما يشوف جواب غيره.</p></li>
 <li><h4>تقييم بدون أسماء</h4><p>خمس وكلاء جدد يقرون الأجوبة الخمسة بدون ما يعرفون منو كتبها، ويحددون أقوى جواب وأكبر نقطة عمياء وشنو فات الكل.</p></li>
 <li><h4>حكم رئيس المجلس</h4><p>وين متفقين، وين مختلفين، النقاط العمياء، التوصية، و«أول شي تسويه».</p></li></ol>
+            <ol class="gsteps" lang="en"><li><h4>Frames your question</h4><p>Quickly reads the files you have in the folder (like CLAUDE.md or a memory folder) to understand your situation, and writes the question clearly.</p></li>
+<li><h4>Five agents at once</h4><p>Each agent answers from its own angle and never sees anyone else's answer.</p></li>
+<li><h4>Anonymous review</h4><p>Five fresh agents read the five answers without knowing who wrote them, and pick the strongest answer, the biggest blind spot, and what everyone missed.</p></li>
+<li><h4>The chairman's verdict</h4><p>Where they agree, where they differ, the blind spots, a recommendation, and «the first thing to do».</p></li></ol>
         </section>
 
         <section class="wrap sec" id="example">
-            <div class="sec-head"><h2>مثال حقيقي من تجربتنا</h2><p class="sec-sub">شغّلناه على سؤال واحد بدون أي معلومات عن صاحبه. هذا مختصر من حكم رئيس المجلس كما طلع.</p></div>
-            <div class="verdict"><p class="q">السؤال: «أترك وظيفتي وأفتح متجر ملابس أونلاين على إنستغرام؟»</p>
+            <div class="sec-head"><h2 lang="ar">مثال حقيقي من تجربتنا</h2><h2 lang="en">A real example from our test</h2><p class="sec-sub" lang="ar">شغّلناه على سؤال واحد بدون أي معلومات عن صاحبه. هذا مختصر من حكم رئيس المجلس كما طلع.</p><p class="sec-sub" lang="en">We ran it on one question with no background about the person asking. This is a short extract of the chairman's verdict, as it came out.</p></div>
+            <div class="verdict" lang="ar"><p class="q">السؤال: «أترك وظيفتي وأفتح متجر ملابس أونلاين على إنستغرام؟»</p>
 <h4>التوصية</h4><p>لا تستقيل. افتح المتجر وانت موظف، وجرّب من 4 إلى 6 شهور.</p>
 <h4>شرط الاستقالة</h4><p>صافي ربح 70% من راتبك لثلاث شهور ورا بعض، ومصروف ست شهور بالبنك، ومجهز بديل. وقبلها جرّب إجازة بدون راتب.</p>
 <h4>شرط التوقف</h4><p>إذا بعد 6 شهور ما وصلت لـ30% من راتبك، سكّر أو غيّر النيش بالكامل.</p>
 <h4>أول شي تسويه</h4><p>اليوم، اكتب بالورقة: شنو النيش اللي تبيعه، ومن وين مجهزك، وبأي سعر تشتري وتبيع.</p></div>
+            <div class="verdict" lang="en"><p class="q">Question: “Should I quit my job and open an online clothing store on Instagram?”</p>
+<h4>Recommendation</h4><p>Don't quit. Open the store while you're still employed, and test it for 4 to 6 months.</p>
+<h4>Condition to quit</h4><p>Net profit of 70% of your salary for three months in a row, six months of expenses in the bank, and a backup supplier lined up. Before that, try unpaid leave.</p>
+<h4>Condition to stop</h4><p>If after 6 months you haven't reached 30% of your salary, shut it down or change the niche completely.</p>
+<h4>The first thing to do</h4><p>Today, write on paper: which niche you'll sell, where your supplier is, and the price you'll buy and sell at.</p></div>
         </section>
 
         <section class="wrap sec" id="when">
-            <div class="sec-head"><h2>متى تستعمله؟</h2></div>
-            <div class="two"><div><h3>أسئلة تناسبه</h3><ul><li>أطلق دورة بسعر قليل لو غالي؟</li><li>أي فكرة من هالثلاث أقوى؟</li><li>أغيّر شغلي من كذا لكذا، آني مجنون؟</li><li>هذا نص صفحتي، شنو الضعيف بيه؟</li></ul></div>
+            <div class="sec-head"><h2 lang="ar">متى تستعمله؟</h2><h2 lang="en">When to use it</h2></div>
+            <div class="two" lang="ar"><div><h3>أسئلة تناسبه</h3><ul><li>أطلق دورة بسعر قليل لو غالي؟</li><li>أي فكرة من هالثلاث أقوى؟</li><li>أغيّر شغلي من كذا لكذا، آني مجنون؟</li><li>هذا نص صفحتي، شنو الضعيف بيه؟</li></ul></div>
 <div><h3>أسئلة ما تحتاجه</h3><ul><li>سؤال جوابه واحد (شنو عاصمة فرنسا)</li><li>طلب كتابة (اكتبلي منشور)</li><li>تلخيص مقال</li></ul></div></div>
+            <div class="two" lang="en"><div><h3>Questions that suit it</h3><ul><li>Launch a course cheap or expensive?</li><li>Which of these three ideas is the strongest?</li><li>Change my job from X to Y, am I crazy?</li><li>This is my page's text, what's weak in it?</li></ul></div>
+<div><h3>Questions that don't need it</h3><ul><li>A question with one answer (what's the capital of France)</li><li>A writing request (write me a post)</li><li>Summarizing an article</li></ul></div></div>
         </section>
 
         <section class="wrap sec" id="notes">
-            <div class="sec-head"><h2>ملاحظات صادقة</h2><p class="sec-sub">المعلومات من صفحة المهارة على GitHub بتاريخ 2026-11-19.</p></div>
-            <ul class="notes"><li><b>ما يقرر بدالك:</b> يعطيك زوايا ما فكرت بيها ويگلك اللي ما تحب تسمعه، بس القرار الأخير إلك.</li><li><b>يستهلك أكثر:</b> يشغّل 11 وكيل فرعي (5 مستشارين + 5 مقيّمين + الرئيس)، فياخذ وقت وحصة أكثر من سؤال عادي. بتجربتنا خلص بحوالي دقيقتين.</li><li><b>كل ما عطيته تفاصيل أكثر، أحسن:</b> بمثالنا المجلس نفسه گال إنه ما يعرف المدخرات والالتزامات، فالنصيحة عامة.</li><li><b>الاشتراك:</b> تحتاج حساب Claude يدعم المهارات (Skills).</li><li><b>الحقوق:</b> المهارة من صنع <a href="https://x.com/itsolelehmann" target="_blank" rel="noopener">Ole Lehmann ↗</a>، ومنشورة على <a href="https://github.com/aiwithremy/claude-skills-llm-council" target="_blank" rel="noopener"><bdi>aiwithremy/claude-skills-llm-council</bdi> ↗</a>، ومبنية على طريقة أندريه كارباثي. FreeKit بس يشرحها بالعربي.</li></ul>
-            <div class="cta">
+            <div class="sec-head"><h2 lang="ar">ملاحظات صادقة</h2><h2 lang="en">Honest notes</h2><p class="sec-sub" lang="ar">المعلومات من صفحة المهارة على GitHub بتاريخ 2026-11-19.</p><p class="sec-sub" lang="en">Information taken from the skill's GitHub page, dated 2026-11-19.</p></div>
+            <ul class="notes" lang="ar"><li><b>ما يقرر بدالك:</b> يعطيك زوايا ما فكرت بيها ويگلك اللي ما تحب تسمعه، بس القرار الأخير إلك.</li><li><b>يستهلك أكثر:</b> يشغّل 11 وكيل فرعي (5 مستشارين + 5 مقيّمين + الرئيس)، فياخذ وقت وحصة أكثر من سؤال عادي. بتجربتنا خلص بحوالي دقيقتين.</li><li><b>كل ما عطيته تفاصيل أكثر، أحسن:</b> بمثالنا المجلس نفسه گال إنه ما يعرف المدخرات والالتزامات، فالنصيحة عامة.</li><li><b>الاشتراك:</b> تحتاج حساب Claude يدعم المهارات (Skills).</li><li><b>الحقوق:</b> المهارة من صنع <a href="https://x.com/itsolelehmann" target="_blank" rel="noopener">Ole Lehmann ↗</a>، ومنشورة على <a href="https://github.com/aiwithremy/claude-skills-llm-council" target="_blank" rel="noopener"><bdi>aiwithremy/claude-skills-llm-council</bdi> ↗</a>، ومبنية على طريقة أندريه كارباثي. FreeKit بس يشرحها بالعربي.</li></ul>
+            <ul class="notes" lang="en"><li><b>It doesn't decide for you:</b> it gives you angles you hadn't thought of and tells you what you don't want to hear, but the final call is yours.</li><li><b>It uses more:</b> it runs 11 sub-agents (5 advisors + 5 reviewers + the chairman), so it takes more time and quota than a normal question. In our test it finished in about two minutes.</li><li><b>The more detail you give, the better:</b> in our example the council itself said it didn't know the savings and commitments, so the advice is general.</li><li><b>Plan:</b> you need a Claude account that supports Skills.</li><li><b>Credit:</b> the skill is made by <a href="https://x.com/itsolelehmann" target="_blank" rel="noopener">Ole Lehmann ↗</a>, published at <a href="https://github.com/aiwithremy/claude-skills-llm-council" target="_blank" rel="noopener"><bdi>aiwithremy/claude-skills-llm-council</bdi> ↗</a>, and built on Andrej Karpathy's method. FreeKit only explains it, in Arabic and English.</li></ul>
+            <div class="cta" lang="ar">
                 <h2>جرّبت المجلس؟</h2>
                 <p>خبّرنا شنو حكم على فكرتك بالتعليقات على إنستغرام، وتابعنا حتى توصلك المهارة الجاية.</p>
                 <div class="btns">
@@ -153,27 +188,42 @@
                     <a class="btn btn-ghost" href="skills.html">دليل السكلات</a>
                 </div>
             </div>
+            <div class="cta" lang="en">
+                <h2>Tried the council?</h2>
+                <p>Tell us what it said about your idea in the Instagram comments, and follow so the next skill reaches you.</p>
+                <div class="btns">
+                    <a class="btn btn-lime" href="https://www.instagram.com/mohammed.sadiq.ai/" target="_blank" rel="noopener">Follow on Instagram</a>
+                </div>
+            </div>
         </section>
     </main>
     <footer>
         <div class="wrap">
-            <div class="foot-row"><span class="mono">@freekit2</span><span class="mono">freekit.me</span><span>مجلس كلود — شرح بالعربي</span></div>
-            <p class="foot-lib"><a href="index.html">الرئيسية</a><a href="tools.html">مكتبة الأدوات</a><a href="skills.html">دليل السكلات</a></p>
+            <div class="foot-row"><span class="mono" lang="ar">@freekit2</span><span class="mono" lang="en">@mohammed.sadiq.ai</span><span class="mono">freekit.me</span><span lang="ar">مجلس كلود — شرح بالعربي</span><span lang="en">LLM Council — explained in English</span></div>
+            <p class="foot-lib" lang="ar"><a href="index.html">الرئيسية</a><a href="tools.html">مكتبة الأدوات</a><a href="skills.html">دليل السكلات</a></p>
         </div>
     </footer>
     <div class="toast" id="toast" role="status" aria-live="polite">تم النسخ</div>
     <script>
         (function () {
             "use strict";
+            var h = document.documentElement;
+            function isAr() { return h.getAttribute('data-lang') !== 'en'; }
             var toast = document.getElementById('toast');
             function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); setTimeout(function () { toast.classList.remove('show'); }, 1800); }
             document.querySelectorAll('.cmd').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     var text = btn.getAttribute('data-cmd') || '';
-                    var done = function () { showToast('تم النسخ'); };
-                    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(function () { showToast('انسخ يدوياً'); }); }
-                    else { showToast('انسخ يدوياً'); }
+                    var ok = isAr() ? 'تم النسخ' : 'Copied', no = isAr() ? 'انسخ يدوياً' : 'Copy it manually';
+                    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { showToast(ok); }).catch(function () { showToast(no); }); }
+                    else { showToast(no); }
                 });
+            });
+            document.getElementById('langBtn').addEventListener('click', function () {
+                var L = isAr() ? 'en' : 'ar';
+                h.lang = L; h.dir = (L === 'ar' ? 'rtl' : 'ltr'); h.setAttribute('data-lang', L);
+                document.title = window.__fkTitles[L];
+                try { localStorage.setItem('fk_lang', L); } catch (e) { }
             });
         })();
     </script>
