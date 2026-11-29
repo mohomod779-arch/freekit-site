@@ -9,11 +9,7 @@
             var L = 'en';
             try {
                 var q = new URLSearchParams(location.search).get('lang');
-                var s = null; try { s = localStorage.getItem('fk_lang'); } catch (e) { }
-                var n = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
                 if (q === 'ar' || q === 'en') L = q;
-                else if (s === 'ar' || s === 'en') L = s;
-                else if (String(n[0] || '').toLowerCase().indexOf('ar') === 0) L = 'ar';
             } catch (e) { }
             var h = document.documentElement;
             h.lang = L; h.dir = (L === 'ar' ? 'rtl' : 'ltr'); h.setAttribute('data-lang', L);
@@ -186,7 +182,7 @@ html[dir="ltr"] body{font-family:var(--font-sans, 'IBM Plex Sans Arabic'),system
             document.getElementById('langBtn').addEventListener('click', function () {
                 var L = isAr() ? 'en' : 'ar';
                 h.lang = L; h.dir = (L === 'ar' ? 'rtl' : 'ltr'); h.setAttribute('data-lang', L);
-                try { localStorage.setItem('fk_lang', L); } catch (e) { }
+                try { var u = new URL(location.href); u.searchParams.set('lang', L); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { }
             });
         })();
     </script>
