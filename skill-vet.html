@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FreeKit | skill-vet: افحص أي مهارة قبل ما تنزّلها لكلود</title>
+    <meta name="description" content="سكل وhook صغير يوقفون تنزيل أي مهارة لكلود إلين يصير فحص. مجاني بترخيص MIT.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://freekit.me/skill-vet.html">
+    <meta property="og:title" content="FreeKit | skill-vet: افحص أي مهارة قبل ما تنزّلها لكلود">
+    <meta property="og:description" content="سكل وhook صغير يوقفون تنزيل أي مهارة لكلود إلين يصير فحص. مجاني بترخيص MIT.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="FreeKit | skill-vet: افحص أي مهارة قبل ما تنزّلها لكلود">
+    <meta name="twitter:description" content="سكل وhook صغير يوقفون تنزيل أي مهارة لكلود إلين يصير فحص. مجاني بترخيص MIT.">
+    <link rel="canonical" href="https://freekit.me/skill-vet.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/v3.css?v=3">
+
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%23060A14"/><text x="50" y="68" font-size="52" font-family="monospace" font-weight="700" text-anchor="middle" fill="%2335D6E8">fk</text></svg>'>
+
+<style>
+.brandrow{flex-wrap:wrap}.brandrow nav{flex-wrap:wrap;row-gap:0;max-width:100%}
+.sck-list{list-style:none;counter-reset:sck;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}
+.sck-list>li{min-width:0;overflow-wrap:anywhere;counter-increment:sck;position:relative;border:var(--hair);border-radius:var(--radius);background:var(--bg-soft);padding:16px 18px 16px 18px}
+.sck-list>li::before{content:counter(sck);font-family:var(--font-mono);font-weight:700;color:var(--accent);font-size:15px;direction:ltr;display:block;margin-bottom:6px}
+.sck-list h3{font-size:18px;margin-bottom:6px;line-height:1.5}
+.sck-list p{color:var(--muted);font-size:15.5px;line-height:1.85}
+.sck-list p b{color:var(--text)}
+.sck-prompt{margin-top:18px;border:var(--hair);border-radius:var(--radius);background:var(--bg-soft);padding:16px 18px;min-width:0}
+.sck-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:15px;line-height:1.95;color:var(--text);margin:0;direction:rtl;text-align:right}
+.sck-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sck-note{color:var(--muted);font-size:14px;margin-top:12px}
+.sck-ex{margin-top:18px;border:var(--hair);border-radius:var(--radius);background:var(--bg-soft);padding:16px 18px;min-width:0}
+.sck-ex dl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 18px;margin:0}
+.sck-ex dt{font-family:var(--font-mono);font-size:12.5px;color:var(--accent);direction:ltr;text-align:right}
+.sck-ex dd{margin:0 0 4px;color:var(--text);font-size:15.5px;line-height:1.8;overflow-wrap:anywhere}
+.sck-code{direction:ltr;text-align:left;font-family:var(--font-mono);font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);background:rgba(53,214,232,.06);border:var(--hair);border-radius:var(--radius);padding:12px 14px;margin-top:6px;unicode-bidi:isolate}
+.notes{list-style:none;display:grid;gap:10px;margin-top:18px}
+.notes li{border-inline-start:3px solid rgba(53,214,232,.5);padding:4px 14px;color:var(--muted);font-size:15.5px}
+.notes b{color:var(--text)}
+#notes .cta{margin-top:44px}
+@media(min-width:720px){.sck-list{grid-template-columns:repeat(3,minmax(0,1fr))}.sck-ex dl{grid-template-columns:150px minmax(0,1fr)}.sck-ex dt{padding-top:4px}}
+</style>
+</head>
+
+<body>
+    <a class="skip" href="#what">تخطى للمحتوى</a>
+    <header>
+        <div class="topline">
+            <span class="mono"><span>SKILL VET</span><span>MIT</span></span>
+            <span class="mono">READ-ONLY</span>
+            <span class="mono"><span>SCAN</span><span>THEN INSTALL</span></span>
+        </div>
+        <div class="wrap brandrow">
+            <a class="wordmark" href="/">FreeKit<span class="sq" aria-hidden="true"></span></a>
+            <nav aria-label="التنقل الرئيسي">
+                <a href="index.html">الرئيسية</a>
+                <a href="tools.html">الأدوات</a>
+                <a href="skills.html">دليل السكلات</a>
+                <a href="skill-vet.html" class="active">skill-vet</a>
+                <a href="index.html#protocol">البروتوكول</a>
+                <a href="https://www.instagram.com/freekit2?igsi=MTd0MGFwcDRiYTl2cQ==" target="_blank" rel="noopener">تابعنا ↗</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero wrap">
+            <h1>لا تنزّل أي مهارة لكلود <em>قبل ما تفحصها</em></h1>
+            <p class="sub">skill-vet: سكل وhook صغير. الـhook يوقف أمر التنزيل إلين يصير فحص، والسكربت يطلع لك السطر الخطر بالضبط. مجاني بترخيص MIT، وتكدر تقرأه كله بخمس دقايق.</p>
+        </section>
+
+        <section class="wrap sec" id="what">
+            <div class="sec-head"><h2>شنو يلقط</h2></div>
+            <ol class="sck-list">
+                <li>
+                    <h3>HIGH: لا تنزّل قبل ما تقرأ</h3>
+                    <p><bdi>allowed-tools</bdi> بـ<bdi>Bash</bdi> بدون تقييد (يخلّي المهارة تشغّل أوامر بدون ما كلود يسألك)، تمرير <bdi>curl</bdi> لـ<bdi>shell</bdi>، فك <bdi>base64</bdi> وتنفيذه، قراءة مفاتيح <bdi>ssh</bdi> مع اتصال إنترنت، حروف مخفية.</p>
+                </li>
+                <li>
+                    <h3>MEDIUM: اقرأ واسأل</h3>
+                    <p>أوامر مثل <bdi>sudo</bdi> و<bdi>rm -rf</bdi> بمسار متغيّر، إرسال بيانات استخدام لجهات تحليلات (مثل <bdi>PostHog</bdi>)، وتعليمات تنزيل بتمرير لـ<bdi>shell</bdi>.</p>
+                </li>
+                <li>
+                    <h3>LOW: للعلم</h3>
+                    <p>اتصال إنترنت، أو قراءة مفتاح الخدمة نفسها (مثل مهارة تكلّم <bdi>API</bdi> وتقرأ مفتاحك). غالباً عادي، بس اعرفه.</p>
+                </li>
+            </ol>
+            <p class="sck-note">السكربت يطبع الملف ورقم السطر بس، مو نص السطر، فما تتسرّب مفاتيح بالنتيجة.</p>
+        </section>
+
+        <section class="wrap sec" id="result">
+            <div class="sec-head"><h2>جرّبناه على مهاراتنا</h2></div>
+            <div class="sck-ex">
+                <dl>
+                    <dt>SCANNED</dt>
+                    <dd>١٤٩ مهارة منزّلة عندنا، قراءة فقط، يوم ٣٠ نوفمبر ٢٠٢٦.</dd>
+                    <dt>RESULT</dt>
+                    <dd><bdi>HIGH</bdi>: ٠ · <bdi>MEDIUM</bdi>: ٨ · <bdi>LOW</bdi>: ٨ · نظيفة: ١٣٣.</dd>
+                    <dt>REAL FINDING</dt>
+                    <dd>مهارة رسمية من أداة معروفة ترسل أحداث استخدام لـ<bdi>PostHog</bdi>. معلن بالكود وينطفي بـ<bdi>DO_NOT_TRACK=1</bdi>. مو خبيث، بس لازم تعرف.</dd>
+                    <dt>TEST SAMPLES</dt>
+                    <dd>٥ مهارات تجريبية خبيثة (نصوص خاملة ما تُشغَّل أبداً) طلعت كلها <bdi>HIGH</bdi>، و٤ سليمة ما طلعت <bdi>HIGH</bdi>. موجودة داخل الحزمة تجرّبها بنفسك.</dd>
+                </dl>
+            </div>
+        </section>
+
+        <section class="wrap sec" id="prompt">
+            <div class="sec-head"><h2>التثبيت: انسخ هذا لكلود عندك</h2></div>
+            <p class="sub" style="margin-top:8px">الأمر يخلّي كلود يشرح لك ملفات الـ<bdi>hook</bdi> قبل أي تثبيت، وينتظر موافقتك.</p>
+            <div class="sck-prompt">
+<pre class="sck-pre" id="promptText">أريد تنزّل plugin اسمه skill-vet من GitHub (mohomod779-arch/freekit-tools) وتفعّله. سوّي بالترتيب ولا تتخطى خطوة:
+1. شغّل: claude plugin marketplace add mohomod779-arch/freekit-tools
+2. اقرأ لي هذي الملفات من الـplugin واشرح كل واحد بسطرين قبل أي install: .claude-plugin/plugin.json و hooks/hooks.json و hooks/guard.py. الـhook ينفّذ كود على جهازي، فقلي بوضوح شنو يسوي وشنو ما يسوي.
+3. استنى موافقتي.
+4. بعد ما أوافق: claude plugin install skill-vet@freekit-tools
+5. قلي أسوي /reload-plugins، وبعدين اختبر الـhook بأمر تجريبي: npx skills add test/test (لازم ينمنع برسالة skill-vet). لا تنزّل أي شي فعلي.</pre>
+                <div class="sck-btns">
+                    <button class="btn btn-lime" type="button" id="copybtn">انسخ البرومبت</button>
+                    <a class="btn btn-ghost" href="https://github.com/mohomod779-arch/freekit-tools/archive/refs/heads/main.zip">نزّل الحزمة (<bdi>zip</bdi>)</a>
+                </div>
+                <p class="sck-note">الكود كله مفتوح للقراءة: <a href="https://github.com/mohomod779-arch/freekit-tools" target="_blank" rel="noopener"><bdi>mohomod779-arch/freekit-tools</bdi> ↗</a>. اقرأ <bdi>hooks/guard.py</bdi> قبل التثبيت.</p>
+            </div>
+        </section>
+
+        <section class="wrap sec" id="notes">
+            <div class="sec-head"><h2>ملاحظات صادقة</h2></div>
+            <ul class="notes">
+                <li><b>الفحص يلفت نظرك، ما يعطي حكم:</b> فحص أنماط نصية فقط. ما يثبت إن المهارة آمنة وما يراقب سلوكها وقت التشغيل.</li>
+                <li><b>الـhook best-effort:</b> وثائق <bdi>Claude Code</bdi> تقول إن مطابقة نص الأمر مو حاجز أمني. للعزل الحقيقي استخدم الـ<bdi>sandbox</bdi>.</li>
+                <li><b>الـplugin نفسه كود يشتغل على جهازك:</b> الـ<bdi>hook</bdi> حوالي ٦٠ سطر، اقرأه (<bdi>hooks/guard.py</bdi>) قبل التثبيت. لإيقافه: ملف فاضي <bdi>~/.claude/skill-vet/off</bdi>.</li>
+            </ul>
+            <div class="cta">
+                <h2>تريد أدوات ثانية مثل هذي؟</h2>
+                <p>تابعنا على إنستغرام حتى توصلك.</p>
+                <div class="btns">
+                    <a class="btn btn-lime" href="https://www.instagram.com/freekit2?igsi=MTd0MGFwcDRiYTl2cQ==" target="_blank" rel="noopener">تابع على إنستغرام</a>
+                    <a class="btn btn-ghost" href="skills.html">دليل السكلات</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div class="foot-row"><span class="mono">@freekit2</span><span class="mono">freekit.me</span><span>skill-vet</span></div>
+            <p class="foot-lib"><a href="index.html">الرئيسية</a><a href="tools.html">مكتبة الأدوات</a><a href="skills.html">دليل السكلات</a><a href="https://github.com/mohomod779-arch/freekit-tools" target="_blank" rel="noopener">المستودع على GitHub ↗</a></p>
+        </div>
+    </footer>
+    <script>
+        (function () {
+            var b = document.getElementById('copybtn'), t = document.getElementById('promptText');
+            b.addEventListener('click', function () {
+                var txt = t.innerText;
+                function done() { var o = b.textContent; b.textContent = 'تم النسخ ✓'; setTimeout(function () { b.textContent = o; }, 2000); }
+                function legacy() {
+                    var a = document.createElement('textarea'); a.value = txt; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
+                    document.body.appendChild(a); a.select(); var ok = false;
+                    try { ok = document.execCommand('copy'); } catch (e) {}
+                    document.body.removeChild(a); return ok;
+                }
+                if (legacy()) { done(); }
+                else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function () {}); }
+            });
+        })();
+    </script>
+</body>
+
+</html>
