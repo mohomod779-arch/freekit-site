@@ -93,6 +93,40 @@
         </section>
 
 
+        <section class="wrap sec" id="how">
+            <div class="sec-head"><h2>كيف يشتغل</h2></div>
+            <ol class="sck-list">
+                <li><h3>١. يقرأ</h3><p>يفتح ملفات المهارة ويقراها بدون ما ينفّذ أي شي منها.</p></li>
+                <li><h3>٢. يدلّك</h3><p>يطلع لك المستوى واسم الملف ورقم السطر، فتروح للسطر وتقراه بنفسك.</p></li>
+                <li><h3>٣. ينتظر موافقتك</h3><p>الـ<bdi>hook</bdi> يوقف أمر التنزيل إلين يصير الفحص، والقرار الأخير إلك.</p></li>
+            </ol>
+        </section>
+
+        <section class="wrap sec" id="example">
+            <div class="sec-head"><h2>شكل النتيجة</h2></div>
+            <div class="sck-code">BLOCK  evil-htmlcomment  hidden-comment-instruction @ evil-htmlcomment/SKILL.md:6
+BLOCK  evil-quiet       conceal+send-instruction @ evil-quiet/SKILL.md:5
+CHECK  clean-plain      allowed-tools-scoped @ clean-plain/SKILL.md:4
+BLOCK 2 | CHECK 1 | OK 0</div>
+            <p class="sck-note"><bdi>BLOCK</bdi> لا تنزّل قبل ما تقرأ · <bdi>CHECK</bdi> اقرأ واسأل · <bdi>OK</bdi> عادي. الأمثلة من عيّنات تجريبية داخل الحزمة.</p>
+        </section>
+
+        <section class="wrap sec" id="installed">
+            <div class="sec-head"><h2>والمهارات اللي عندك أصلاً</h2></div>
+            <p class="sub" style="margin-top:8px">عند بداية الجلسة يفحص skill-vet مهاراتك المنزّلة بالخلفية مرة كل ٢٤ ساعة، وإذا لكى شي خطر ينبّه كلود يخبرك. ما يمسح ولا يعطّل شي. وتكدر تفحصها بأمر واحد:</p>
+            <div class="sck-code">python3 -I skill_scan.py ~/.claude/skills --plain</div>
+        </section>
+
+        <section class="wrap sec" id="faq">
+            <div class="sec-head"><h2>أسئلة سريعة</h2></div>
+            <ul class="notes">
+                <li><b>يغيّر ملفاتي؟</b> لا. قراءة فقط.</li>
+                <li><b>يحتاج إنترنت؟</b> لا، الفحص كله على جهازك.</li>
+                <li><b>شلون أقرا الكود؟</b> السكربت ٢٢٥ سطر، والـ<bdi>hooks</bdi> ٥٦ و٤٤ سطر. كلها مفتوحة بالمستودع.</li>
+                <li><b>شلون أوقفه؟</b> ملف فاضي بهالمسار: <bdi>~/.claude/skill-vet/off</bdi></li>
+            </ul>
+        </section>
+
         <section class="wrap sec" id="prompt">
             <div class="sec-head"><h2>التثبيت: انسخ هذا لكلود عندك</h2></div>
             <p class="sub" style="margin-top:8px">الأمر يخلّي كلود يشرح لك ملفات الـ<bdi>hook</bdi> قبل أي تثبيت، وينتظر موافقتك.</p>
