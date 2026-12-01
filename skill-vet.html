@@ -70,7 +70,7 @@
     <main>
         <section class="hero wrap">
             <h1>لا تنزّل أي مهارة لكلود <em>قبل ما تفحصها</em></h1>
-            <p class="sub">skill-vet: سكل وhook صغير. الـhook يوقف أمر التنزيل إلين يصير فحص، والسكربت يطلع لك السطر الخطر بالضبط. مجاني بترخيص MIT، وتكدر تقرأه كله بخمس دقايق.</p>
+            <p class="sub">skill-vet يخلّي كلود يفحص أي مهارة قبل ما تنزّلها، وحتى المهارات النازلة عندك من قبل. يوقف التنزيل إلين يصير الفحص، ويدلّك على السطر الخطر بالضبط. بترخيص MIT، والكود مفتوح وتكدر تقراه بدقايق.</p>
         </section>
 
         <section class="wrap sec" id="what">
@@ -78,7 +78,7 @@
             <ol class="sck-list">
                 <li>
                     <h3>HIGH: لا تنزّل قبل ما تقرأ</h3>
-                    <p><bdi>allowed-tools</bdi> بـ<bdi>Bash</bdi> بدون تقييد (يخلّي المهارة تشغّل أوامر بدون ما كلود يسألك)، تمرير <bdi>curl</bdi> لـ<bdi>shell</bdi>، فك <bdi>base64</bdi> وتنفيذه، قراءة مفاتيح <bdi>ssh</bdi> مع اتصال إنترنت، حروف مخفية.</p>
+                    <p>أوامر مخفية بتعليق <bdi>HTML</bdi> أو نص يطلب إخفاء شي عنك وإرسال ملفاتك، <bdi>allowed-tools</bdi> بـ<bdi>Bash</bdi> بدون تقييد (يخلّي المهارة تشغّل أوامر بدون ما كلود يسألك)، تمرير <bdi>curl</bdi> لـ<bdi>shell</bdi>، فك <bdi>base64</bdi> وتنفيذه، قراءة مفاتيح <bdi>ssh</bdi> مع اتصال إنترنت، حروف مخفية.</p>
                 </li>
                 <li>
                     <h3>MEDIUM: اقرأ واسأل</h3>
@@ -89,24 +89,9 @@
                     <p>اتصال إنترنت، أو قراءة مفتاح الخدمة نفسها (مثل مهارة تكلّم <bdi>API</bdi> وتقرأ مفتاحك). غالباً عادي، بس اعرفه.</p>
                 </li>
             </ol>
-            <p class="sck-note">السكربت يطبع الملف ورقم السطر بس، مو نص السطر، فما تتسرّب مفاتيح بالنتيجة.</p>
+            <p class="sck-note">النتيجة تطبع الملف ورقم السطر بس، فما تتسرّب مفاتيح.</p>
         </section>
 
-        <section class="wrap sec" id="result">
-            <div class="sec-head"><h2>جرّبناه على مهاراتنا</h2></div>
-            <div class="sck-ex">
-                <dl>
-                    <dt>SCANNED</dt>
-                    <dd>١٤٩ مهارة منزّلة عندنا، قراءة فقط، يوم ٣٠ نوفمبر ٢٠٢٦.</dd>
-                    <dt>RESULT</dt>
-                    <dd><bdi>HIGH</bdi>: ٠ · <bdi>MEDIUM</bdi>: ٨ · <bdi>LOW</bdi>: ٨ · نظيفة: ١٣٣.</dd>
-                    <dt>REAL FINDING</dt>
-                    <dd>مهارة رسمية من أداة معروفة ترسل أحداث استخدام لـ<bdi>PostHog</bdi>. معلن بالكود وينطفي بـ<bdi>DO_NOT_TRACK=1</bdi>. مو خبيث، بس لازم تعرف.</dd>
-                    <dt>TEST SAMPLES</dt>
-                    <dd>٥ مهارات تجريبية خبيثة (نصوص خاملة ما تُشغَّل أبداً) طلعت كلها <bdi>HIGH</bdi>، و٤ سليمة ما طلعت <bdi>HIGH</bdi>. موجودة داخل الحزمة تجرّبها بنفسك.</dd>
-                </dl>
-            </div>
-        </section>
 
         <section class="wrap sec" id="prompt">
             <div class="sec-head"><h2>التثبيت: انسخ هذا لكلود عندك</h2></div>
@@ -114,7 +99,7 @@
             <div class="sck-prompt">
 <pre class="sck-pre" id="promptText">أريد تنزّل plugin اسمه skill-vet من GitHub (mohomod779-arch/freekit-tools) وتفعّله. سوّي بالترتيب ولا تتخطى خطوة:
 1. شغّل: claude plugin marketplace add mohomod779-arch/freekit-tools
-2. اقرأ لي هذي الملفات من الـplugin واشرح كل واحد بسطرين قبل أي install: .claude-plugin/plugin.json و hooks/hooks.json و hooks/guard.py. الـhook ينفّذ كود على جهازي، فقلي بوضوح شنو يسوي وشنو ما يسوي.
+2. اقرأ لي هذي الملفات من الـplugin واشرح كل واحد بسطرين قبل أي install: .claude-plugin/plugin.json و hooks/hooks.json و hooks/guard.py و hooks/audit_session.py. الـhook ينفّذ كود على جهازي، فقلي بوضوح شنو يسوي وشنو ما يسوي.
 3. استنى موافقتي.
 4. بعد ما أوافق: claude plugin install skill-vet@freekit-tools
 5. قلي أسوي /reload-plugins، وبعدين اختبر الـhook بأمر تجريبي: npx skills add test/test (لازم ينمنع برسالة skill-vet). لا تنزّل أي شي فعلي.</pre>
@@ -122,24 +107,19 @@
                     <button class="btn btn-lime" type="button" id="copybtn">انسخ البرومبت</button>
                     <a class="btn btn-ghost" href="https://github.com/mohomod779-arch/freekit-tools/archive/refs/heads/main.zip">نزّل الحزمة (<bdi>zip</bdi>)</a>
                 </div>
-                <p class="sck-note">الكود كله مفتوح للقراءة: <a href="https://github.com/mohomod779-arch/freekit-tools" target="_blank" rel="noopener"><bdi>mohomod779-arch/freekit-tools</bdi> ↗</a>. اقرأ <bdi>hooks/guard.py</bdi> قبل التثبيت.</p>
+                <p class="sck-note">الكود كله مفتوح للقراءة: <a href="https://github.com/mohomod779-arch/freekit-tools" target="_blank" rel="noopener"><bdi>mohomod779-arch/freekit-tools</bdi> ↗</a>. </p>
             </div>
         </section>
 
         <section class="wrap sec" id="notes">
-            <div class="sec-head"><h2>ملاحظات صادقة</h2></div>
-            <ul class="notes">
-                <li><b>الفحص يلفت نظرك، ما يعطي حكم:</b> فحص أنماط نصية فقط. ما يثبت إن المهارة آمنة وما يراقب سلوكها وقت التشغيل.</li>
-                <li><b>الـhook best-effort:</b> وثائق <bdi>Claude Code</bdi> تقول إن مطابقة نص الأمر مو حاجز أمني. للعزل الحقيقي استخدم الـ<bdi>sandbox</bdi>.</li>
-                <li><b>الـplugin نفسه كود يشتغل على جهازك:</b> الـ<bdi>hook</bdi> حوالي ٦٠ سطر، اقرأه (<bdi>hooks/guard.py</bdi>) قبل التثبيت. لإيقافه: ملف فاضي <bdi>~/.claude/skill-vet/off</bdi>.</li>
-            </ul>
+            <p class="sck-note">الفحص يدلّك وين تقرا، والقرار دايماً لك.</p>
             <div class="cta">
-                <h2>تريد أدوات ثانية مثل هذي؟</h2>
-                <p>تابعنا على إنستغرام حتى توصلك.</p>
+                <h2>عجبتك الأداة؟</h2>
+                <p>نجمة على GitHub تساعد غيرك يلقاها، وتابعنا على إنستغرام لأدوات ثانية.</p>
                 <div class="btns">
-                    <a class="btn btn-lime" href="https://www.instagram.com/freekit2?igsi=MTd0MGFwcDRiYTl2cQ==" target="_blank" rel="noopener">تابع على إنستغرام</a>
-                    <a class="btn btn-ghost" href="skills.html">دليل السكلات</a>
-                </div>
+                    <a class="btn btn-lime" href="https://github.com/mohomod779-arch/freekit-tools" target="_blank" rel="noopener">⭐ نجمة على GitHub</a>
+                    <a class="btn btn-ghost" href="https://www.instagram.com/freekit2?igsi=MTd0MGFwcDRiYTl2cQ==" target="_blank" rel="noopener">تابع على إنستغرام</a>
+                    </div>
             </div>
         </section>
     </main>
