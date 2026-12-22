@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بزّونتك وصلت 🐱 | FreeKit</title>
+<meta name="description" content="هدية صغيرة: بزّونة إلك بس. دوس عليها وشوف شتسوي.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freekit.me/bazzuna.html">
+<meta property="og:title" content="بزّونتك وصلت 🐱">
+<meta property="og:description" content="هدية صغيرة: بزّونة إلك بس. دوس عليها وشوف شتسوي.">
+<meta property="og:image" content="https://freekit.me/og-cover-bazzuna-v5.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freekit.me/og-cover-bazzuna-v5.png?v=1">
+<link rel="canonical" href="https://freekit.me/bazzuna.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%23060A14"/><text x="50" y="70" font-size="60" text-anchor="middle">🐱</text></svg>'>
+<style>
+:root{--bg:#060A14;--cy:#35D6E8;--sky:#7DD3FC;--fur:#E8A15A;--fur2:#C97E3A;--cream:#F6E7D2;--txt:#E6EEF8;--mut:#8A97AD}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 70% at 50% 35%,#0D1A2E 0%,var(--bg) 60%);color:var(--txt);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;overflow-x:hidden}
+h1{font-size:clamp(28px,7vw,44px);font-weight:700;line-height:1.3}
+h1 span{color:var(--cy)}
+.sub{color:var(--mut);font-size:17px;margin-top:6px}
+.stage{position:relative;width:min(320px,82vw);aspect-ratio:1/1.05;margin:18px auto 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stage svg{width:100%;height:100%;overflow:visible}
+.bubble{position:absolute;top:2%;inset-inline-start:58%;background:var(--txt);color:var(--bg);font-weight:700;font-size:17px;padding:8px 14px;border-radius:16px;white-space:nowrap;opacity:0;transform:translateY(8px) scale(.9);transition:.25s}
+.bubble.on{opacity:1;transform:none}
+.bubble:after{content:"";position:absolute;bottom:-8px;inset-inline-start:18px;border:8px solid transparent;border-top-color:var(--txt);border-bottom:0}
+.hint{color:var(--sky);font-size:15px;min-height:22px}
+.count{color:var(--mut);font-size:14px;margin-top:4px}
+.btn{margin-top:22px;display:inline-flex;gap:8px;align-items:center;background:var(--cy);color:var(--bg);font-weight:700;font-size:18px;border:0;border-radius:14px;padding:14px 26px;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.foot{margin-top:26px;color:var(--mut);font-size:14px}
+.foot a{color:var(--cy);text-decoration:none}
+/* cat animation */
+#body{transform-origin:160px 270px;animation:breathe 3s ease-in-out infinite}
+#head{transform-origin:160px 175px;animation:bob 3s ease-in-out infinite}
+#tail{transform-origin:228px 268px;animation:wag 1.6s ease-in-out infinite}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 4.2s infinite}
+#earL{transform-origin:118px 120px;transform-box:view-box;animation:twitch 5s infinite}
+#earR{transform-origin:202px 120px;transform-box:view-box;animation:twitch 6.3s 1s infinite}
+@keyframes breathe{50%{transform:scale(1.025,.985)}}
+@keyframes bob{50%{transform:translateY(3px) rotate(-2deg)}}
+@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(16deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes twitch{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-12deg)}96%{transform:rotate(4deg)}}
+.happy #head{animation:wiggle .5s ease-in-out 2}
+.happy #tail{animation-duration:.35s}
+.happy .eye{animation:none;transform:scaleY(.15)}
+.happy .blush{opacity:.9}
+@keyframes wiggle{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.blush{opacity:.35;transition:.2s}
+.heart{position:absolute;font-size:26px;pointer-events:none;animation:up 1.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-120px) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<h1>بزّونتك <span>وصلت</span> 🎁</h1>
+<p class="sub">إلك بس. دوس عليها وشوف شتسوي.</p>
+
+<div class="stage" id="stage" role="button" aria-label="دوس على البزّونة">
+  <div class="bubble" id="bubble">مياااو</div>
+  <svg viewBox="0 0 320 340" aria-hidden="true">
+    <ellipse cx="160" cy="322" rx="92" ry="10" fill="#000" opacity=".35"/>
+    <g id="tail"><path d="M222 272 C270 262 282 220 262 190 C254 178 270 170 276 184 C300 228 282 284 228 290Z" fill="var(--fur2)"/></g>
+    <g id="body">
+      <path d="M92 318 C78 250 104 200 160 200 C216 200 242 250 228 318Z" fill="var(--fur)"/>
+      <path d="M126 318 C122 262 138 232 160 232 C182 232 198 262 194 318Z" fill="var(--cream)"/>
+      <path d="M112 236 q14 6 10 20 M208 236 q-14 6 -10 20" stroke="var(--fur2)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="128" cy="316" rx="22" ry="11" fill="var(--cream)"/>
+      <ellipse cx="192" cy="316" rx="22" ry="11" fill="var(--cream)"/>
+    </g>
+    <g id="head">
+      <g id="earL"><path d="M100 148 L104 72 L150 112Z" fill="var(--fur)"/><path d="M110 132 L112 90 L138 114Z" fill="#F3B9A6"/></g>
+      <g id="earR"><path d="M220 148 L216 72 L170 112Z" fill="var(--fur)"/><path d="M210 132 L208 90 L182 114Z" fill="#F3B9A6"/></g>
+      <ellipse cx="160" cy="160" rx="78" ry="66" fill="var(--fur)"/>
+      <path d="M140 98 q20 -8 40 0 M146 110 q14 -5 28 0" stroke="var(--fur2)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="160" cy="186" rx="40" ry="28" fill="var(--cream)"/>
+      <g class="eye"><ellipse cx="130" cy="156" rx="12" ry="15" fill="#10151F"/><circle cx="134" cy="150" r="4.5" fill="#fff"/></g>
+      <g class="eye"><ellipse cx="190" cy="156" rx="12" ry="15" fill="#10151F"/><circle cx="194" cy="150" r="4.5" fill="#fff"/></g>
+      <ellipse class="blush" cx="108" cy="182" rx="12" ry="7" fill="#F28B82"/>
+      <ellipse class="blush" cx="212" cy="182" rx="12" ry="7" fill="#F28B82"/>
+      <path d="M152 176 h16 l-8 9Z" fill="#E07A7A"/>
+      <path d="M160 185 q-6 10 -14 6 M160 185 q6 10 14 6" stroke="#10151F" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M118 184 l-34 -6 M118 192 l-32 6 M202 184 l34 -6 M202 192 l32 6" stroke="#F6E7D2" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+    </g>
+  </svg>
+</div>
+<p class="hint" id="hint">دوس عليها 👆</p>
+<p class="count" id="count"></p>
+
+<button class="btn" id="share">دزّها لصاحبك 🐱</button>
+
+<p class="foot">من <a href="https://www.instagram.com/freekit2/" target="_blank" rel="noopener"><bdi>@freekit2</bdi></a> · تابعنا حتى تلحك الهدية الجاية</p>
+
+<script>
+(function(){
+  var lines=["مياااو","شكراً حبيبي","لا تبطّل","هاي آخر وحدة","زين، وحدة بعد","كافي عاد 😾","إنت فاضي؟","دزني لصاحبك"];
+  var stage=document.getElementById('stage'),b=document.getElementById('bubble'),hint=document.getElementById('hint'),cnt=document.getElementById('count');
+  var n=0,t;
+  function heart(x,y){var h=document.createElement('span');h.className='heart';h.textContent=['❤️','💙','✨','🐟'][n%4];h.style.left=x+'px';h.style.top=y+'px';stage.appendChild(h);setTimeout(function(){h.remove()},1300);}
+  stage.addEventListener('click',function(e){
+    var r=stage.getBoundingClientRect();
+    b.textContent=lines[Math.min(n,lines.length-1)];
+    b.classList.add('on');stage.classList.add('happy');
+    heart(e.clientX-r.left-12,e.clientY-r.top-20);
+    n++;hint.textContent='';cnt.textContent='دستها '+n+' مرة';
+    clearTimeout(t);t=setTimeout(function(){b.classList.remove('on');stage.classList.remove('happy')},1400);
+  });
+  document.getElementById('share').addEventListener('click',function(){
+    var u='https://freekit.me/bazzuna.html',txt='وصلتني بزّونة هدية 🐱 دوس عليها';
+    if(navigator.share){navigator.share({title:'بزّونتك وصلت',text:txt,url:u}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt+' '+u).then(function(){hint.textContent='انسخ الرابط ✓ دزّه هسّه';});}
+  });
+})();
+</script>
+</body>
+</html>
