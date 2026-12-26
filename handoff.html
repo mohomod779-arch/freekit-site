@@ -4,6 +4,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        (function () {
+            var L = 'ar';
+            try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'ar' || q === 'en') L = q; } catch (e) { }
+            var h = document.documentElement;
+            h.lang = L; h.dir = (L === 'ar' ? 'rtl' : 'ltr'); h.setAttribute('data-lang', L);
+            window.__fkTitles = { ar: 'FreeKit | برومت التسليم — لا تخسر شغلك بالمحادثة الطويلة', en: "FreeKit | The handoff prompt: don't lose your work in a long chat" };
+            document.addEventListener('DOMContentLoaded', function () { document.title = window.__fkTitles[L]; });
+        })();
+    </script>
     <title>FreeKit | برومت التسليم — لا تخسر شغلك بالمحادثة الطويلة</title>
     <meta name="description" content="برومت جاهز للنسخ يخلّي كلود يكتب ملف تسليم، والجلسة الجديدة تقراه وتكمّل من نفس النقطة.">
     <meta property="og:type" content="article">
@@ -26,11 +36,15 @@
     <link rel="stylesheet" href="/assets/v3.css?v=3">
         <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%23060A14"/><text x="50" y="68" font-size="52" font-family="monospace" font-weight="bold" fill="%2335D6E8" text-anchor="middle">F</text></svg>'>
 
-<style>.sk .cmd{direction:rtl;text-align:right;unicode-bidi:plaintext;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:15px;line-height:1.9;white-space:normal}.sk .cmd .txt{direction:rtl;text-align:right;white-space:normal}</style>
+<style>.sk .cmd{direction:rtl;text-align:right;unicode-bidi:plaintext;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:15px;line-height:1.9;white-space:normal}.sk .cmd .txt{direction:rtl;text-align:right;white-space:normal}
+html[data-lang="en"] body [lang="ar"], html[data-lang="ar"] body [lang="en"]{display:none !important}
+.sk .cmd[lang="en"],.sk .cmd[lang="en"] .txt{direction:ltr;text-align:left}
+.lang-btn{font-family:var(--font-mono),'IBM Plex Sans Arabic',sans-serif;font-size:13.5px;border:1px solid rgba(53,214,232,.45);border-radius:999px;padding:4px 14px;color:var(--accent);background:transparent;cursor:pointer}
+.lang-btn:hover{background:rgba(53,214,232,.08)}</style>
 </head>
 
 <body>
-    <a class="skip" href="#cmds">تخطى للبرومت</a>
+    <a class="skip" href="#cmds"><span lang="ar">تخطى للبرومت</span><span lang="en">Skip to the prompt</span></a>
 
     <header>
         <div class="topline">
@@ -41,45 +55,47 @@
         <div class="wrap brandrow">
             <a class="wordmark" href="/">FreeKit<span class="sq" aria-hidden="true"></span></a>
             <nav aria-label="التنقل الرئيسي">
-                <a href="index.html">الرئيسية</a>
-                <a href="tools.html">الأدوات</a>
-                <a href="skills.html">دليل السكلات</a>
-                <a href="scheduled-tasks.html">المهام المجدولة</a>
+                <a href="index.html" lang="ar">الرئيسية</a>
+                <a href="tools.html" lang="ar">الأدوات</a>
+                <a href="skills.html" lang="ar">دليل السكلات</a>
+                <a href="scheduled-tasks.html" lang="ar">المهام المجدولة</a>
                 <a href="https://www.instagram.com/freekit2?igsi=MTd0MGFwcDRiYTl2cQ==" target="_blank"
-                    rel="noopener">تابعنا ↗</a>
+                    rel="noopener" lang="ar">تابعنا ↗</a>
+                <a href="https://www.instagram.com/freekit_en/" target="_blank" rel="noopener" lang="en">Follow ↗</a>
+                <button class="lang-btn" id="langBtn" type="button"><span lang="en">العربية</span><span lang="ar">English</span></button>
             </nav>
         </div>
     </header>
 
     <main>
-<section class="hero wrap"><h1>كلود يغبى <em>كل ما طالت المحادثة</em></h1>
-<p class="sub">والشات الجديد الفاضي ينساك. الحل: ملف تسليم يكتبه كلود قبل ما تسكر المحادثة.</p></section>
-<section class="wrap sec" id="cmds"><div class="sec-head"><h2>البرومت الجاهز</h2><p class="sec-sub">اضغط COPY.</p></div>
+<section class="hero wrap"><h1 lang="ar">كلود يغبى <em>كل ما طالت المحادثة</em></h1><h1 lang="en">Claude gets dumber <em>the longer you chat</em></h1>
+<p class="sub" lang="ar">والشات الجديد الفاضي ينساك. الحل: ملف تسليم يكتبه كلود قبل ما تسكر المحادثة.</p><p class="sub" lang="en">And a blank new chat forgets you. The fix: a handoff file Claude writes before you close the chat.</p></section>
+<section class="wrap sec" id="cmds"><div class="sec-head"><h2 lang="ar">البرومت الجاهز</h2><h2 lang="en">The ready prompt</h2><p class="sec-sub" lang="ar">اضغط COPY.</p><p class="sec-sub" lang="en">Tap COPY.</p></div>
 <div class="grid">
 <article class="sk" id="s-1"><div class="sk-top"><span class="cat mono">PROMPT</span><span class="num mono">01</span></div>
-<h3>بآخر المحادثة الطويلة</h3><p class="desc">ألصقه قبل ما تسكرها.</p>
-<button class="cmd" type="button" data-cmd="اكتب ملف HANDOVER.md لجلسة جديدة ما تعرف شي عن محادثتنا، وبالترتيب:&#10;1. ممنوعات: شنو ما ينلمس ولا يتغير&#10;2. الهدف&#10;3. وين وصلنا، وشنو الدليل&#10;4. الملفات ومكانها، وشنو تغير بيها&#10;5. شنو جربنا وفشل، وليش&#10;6. الخطوة الجاية بالضبط&#10;اكتب أسماء وأرقام مو كلام عام، واللي ما متأكد منه اكتب يمه: غير مؤكد."><span class="txt">اكتب ملف HANDOVER.md لجلسة جديدة ما تعرف شي عن محادثتنا، وبالترتيب:<br>1. ممنوعات: شنو ما ينلمس ولا يتغير<br>2. الهدف<br>3. وين وصلنا، وشنو الدليل<br>4. الملفات ومكانها، وشنو تغير بيها<br>5. شنو جربنا وفشل، وليش<br>6. الخطوة الجاية بالضبط<br>اكتب أسماء وأرقام مو كلام عام، واللي ما متأكد منه اكتب يمه: غير مؤكد.</span><span class="cp">COPY</span></button></article>
+<h3 lang="ar">بآخر المحادثة الطويلة</h3><h3 lang="en">At the end of the long chat</h3><p class="desc" lang="ar">ألصقه قبل ما تسكرها.</p><p class="desc" lang="en">Paste it before you close it.</p>
+<button class="cmd" type="button" lang="ar" data-cmd="اكتب ملف HANDOVER.md لجلسة جديدة ما تعرف شي عن محادثتنا، وبالترتيب:&#10;1. ممنوعات: شنو ما ينلمس ولا يتغير&#10;2. الهدف&#10;3. وين وصلنا، وشنو الدليل&#10;4. الملفات ومكانها، وشنو تغير بيها&#10;5. شنو جربنا وفشل، وليش&#10;6. الخطوة الجاية بالضبط&#10;اكتب أسماء وأرقام مو كلام عام، واللي ما متأكد منه اكتب يمه: غير مؤكد."><span class="txt">اكتب ملف HANDOVER.md لجلسة جديدة ما تعرف شي عن محادثتنا، وبالترتيب:<br>1. ممنوعات: شنو ما ينلمس ولا يتغير<br>2. الهدف<br>3. وين وصلنا، وشنو الدليل<br>4. الملفات ومكانها، وشنو تغير بيها<br>5. شنو جربنا وفشل، وليش<br>6. الخطوة الجاية بالضبط<br>اكتب أسماء وأرقام مو كلام عام، واللي ما متأكد منه اكتب يمه: غير مؤكد.</span><span class="cp">COPY</span></button><button class="cmd" type="button" lang="en" data-cmd="Write a HANDOVER.md file for a new session that knows nothing about our conversation, in this order:&#10;1. Off limits: what must not be touched or changed&#10;2. The goal&#10;3. Where we are, and the evidence for it&#10;4. The files, where they are, and what changed in them&#10;5. What we tried that failed, and why&#10;6. The exact next step&#10;Write names and numbers, not general talk. If you are not sure about something, write next to it: unconfirmed."><span class="txt">Write a HANDOVER.md file for a new session that knows nothing about our conversation, in this order:<br>1. Off limits: what must not be touched or changed<br>2. The goal<br>3. Where we are, and the evidence for it<br>4. The files, where they are, and what changed in them<br>5. What we tried that failed, and why<br>6. The exact next step<br>Write names and numbers, not general talk. If you are not sure about something, write next to it: unconfirmed.</span><span class="cp">COPY</span></button></article>
 <article class="sk" id="s-2"><div class="sk-top"><span class="cat mono">NEW CHAT</span><span class="num mono">02</span></div>
-<h3>بالجلسة الجديدة</h3><p class="desc">ارفع الملف (بـClaude Code يبقى بمجلدك) واكتب:</p>
-<button class="cmd" type="button" data-cmd="اقرأ ملف التسليم، وتأكد من الملفات الموجودة قبل ما تصدقه، وگلي فهمك بثلاث أسطر، وبعدين كمل."><span class="txt">اقرأ ملف التسليم، وتأكد من الملفات الموجودة قبل ما تصدقه، وگلي فهمك بثلاث أسطر، وبعدين كمل.</span><span class="cp">COPY</span></button></article>
+<h3 lang="ar">بالجلسة الجديدة</h3><h3 lang="en">In the new session</h3><p class="desc" lang="ar">ارفع الملف (بـClaude Code يبقى بمجلدك) واكتب:</p><p class="desc" lang="en">Upload the file (in Claude Code it stays in your folder) and type:</p>
+<button class="cmd" type="button" lang="ar" data-cmd="اقرأ ملف التسليم، وتأكد من الملفات الموجودة قبل ما تصدقه، وگلي فهمك بثلاث أسطر، وبعدين كمل."><span class="txt">اقرأ ملف التسليم، وتأكد من الملفات الموجودة قبل ما تصدقه، وگلي فهمك بثلاث أسطر، وبعدين كمل.</span><span class="cp">COPY</span></button><button class="cmd" type="button" lang="en" data-cmd="Read the handover file, check it against the actual files before you trust it, tell me your understanding in three lines, then continue."><span class="txt">Read the handover file, check it against the actual files before you trust it, tell me your understanding in three lines, then continue.</span><span class="cp">COPY</span></button></article>
 </div></section>
-<section class="wrap sec" id="how"><div class="sec-head"><h2>ثلاث خطوات</h2></div><div class="how">
-<div><span class="n mono">01</span><h3>اطلب الملف</h3><p>ألصق البرومت بآخر المحادثة.</p></div>
-<div><span class="n mono">02</span><h3>افتح جلسة جديدة</h3><p>نزّل الملف وارفعه بيها.</p></div>
-<div><span class="n mono">03</span><h3>كمّل</h3><p>خليه يقراه ويگلك فهمه قبل ما يشتغل.</p></div>
+<section class="wrap sec" id="how"><div class="sec-head"><h2 lang="ar">ثلاث خطوات</h2><h2 lang="en">Three steps</h2></div><div class="how">
+<div><span class="n mono">01</span><h3 lang="ar">اطلب الملف</h3><h3 lang="en">Ask for the file</h3><p lang="ar">ألصق البرومت بآخر المحادثة.</p><p lang="en">Paste the prompt at the end of the chat.</p></div>
+<div><span class="n mono">02</span><h3 lang="ar">افتح جلسة جديدة</h3><h3 lang="en">Open a new session</h3><p lang="ar">نزّل الملف وارفعه بيها.</p><p lang="en">Download the file and upload it there.</p></div>
+<div><span class="n mono">03</span><h3 lang="ar">كمّل</h3><h3 lang="en">Continue</h3><p lang="ar">خليه يقراه ويگلك فهمه قبل ما يشتغل.</p><p lang="en">Let it read the file and tell you what it understood before it works.</p></div>
 </div></section>
-<section class="wrap sec" id="compact"><div class="sec-head"><h2>و<bdi><code>/compact</code></bdi>؟</h2>
-<p class="sec-sub">يلخّص المحادثة ويكمّل منها، بس الملخص ممكن يضيّع تفاصيل. ملف التسليم تقراه وتصححه بنفسك.</p></div></section>
+<section class="wrap sec" id="compact"><div class="sec-head"><h2 lang="ar">و<bdi><code>/compact</code></bdi>؟</h2><h2 lang="en">What about <bdi><code>/compact</code></bdi>?</h2>
+<p class="sec-sub" lang="ar">يلخّص المحادثة ويكمّل منها، بس الملخص ممكن يضيّع تفاصيل. ملف التسليم تقراه وتصححه بنفسك.</p><p class="sec-sub" lang="en">It summarizes the chat and carries on, but the summary can drop details. A handoff file is one you can read and correct yourself.</p></div></section>
     </main>
 
     <footer>
         <div class="wrap">
             <div class="foot-row">
-                <span class="mono">@freekit2</span>
+                <span class="mono" lang="ar">@freekit2</span><span class="mono" lang="en">@freekit_en</span>
                 <span class="mono">freekit.me</span>
-                <span>برومت التسليم، 2026-12-12</span>
+                <span lang="ar">برومت التسليم، 2026-12-12</span><span lang="en">The handoff prompt, 2026-12-26</span>
             </div>
-            <p class="foot-lib"><a href="index.html">الرئيسية</a><a href="skills.html">دليل السكلات</a><a href="tools.html">مكتبة الأدوات</a>
+            <p class="foot-lib" lang="ar"><a href="index.html">الرئيسية</a><a href="skills.html">دليل السكلات</a><a href="tools.html">مكتبة الأدوات</a>
             </p>
         </div>
     </footer>
@@ -95,14 +111,22 @@
                 toast.classList.add('show');
                 setTimeout(function () { toast.classList.remove('show'); }, 1800);
             }
+            var h = document.documentElement;
+            function isAr() { return h.getAttribute('data-lang') !== 'en'; }
             document.querySelectorAll('.cmd').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     var text = btn.getAttribute('data-cmd') || '';
-                    var done = function () { showToast('تم النسخ'); };
+                    var done = function () { showToast(isAr() ? 'تم النسخ' : 'Copied'); };
                     if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).then(done).catch(function () { showToast('انسخ يدوياً'); });
-                    } else { showToast('انسخ يدوياً'); }
+                        navigator.clipboard.writeText(text).then(done).catch(function () { showToast(isAr() ? 'انسخ يدوياً' : 'Copy it manually'); });
+                    } else { showToast(isAr() ? 'انسخ يدوياً' : 'Copy it manually'); }
                 });
+            });
+            document.getElementById('langBtn').addEventListener('click', function () {
+                var L = isAr() ? 'en' : 'ar';
+                h.lang = L; h.dir = (L === 'ar' ? 'rtl' : 'ltr'); h.setAttribute('data-lang', L);
+                document.title = window.__fkTitles[L];
+                try { var u = new URL(location.href); u.searchParams.set('lang', L); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { }
             });
         })();
     </script>
