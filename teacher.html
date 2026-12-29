@@ -4,6 +4,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        (function () {
+            var L = 'ar';
+            try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'de') L = q; } catch (e) { }
+            var h = document.documentElement;
+            h.lang = L; h.dir = (L === 'ar' ? 'rtl' : 'ltr'); h.setAttribute('data-lang', L);
+            window.__fkTitles = { ar: 'FreeKit | أسئلة الامتحان من صفحات الكتاب', en: 'FreeKit | Exam questions from your textbook pages', de: 'FreeKit | Klassenarbeit aus deinen Buchseiten' };
+            document.addEventListener('DOMContentLoaded', function () { document.title = window.__fkTitles[L]; });
+        })();
+    </script>
     <title>FreeKit | أسئلة الامتحان من صفحات الكتاب</title>
     <meta name="description" content="صوّر الصفحات، والصق هذا الطلب: يكتبلك الأسئلة بجوابها ودرجتها ورقم الصفحة.">
     <meta property="og:type" content="article">
@@ -26,11 +36,16 @@
     <link rel="stylesheet" href="/assets/v3.css?v=3">
         <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%23060A14"/><text x="50" y="68" font-size="52" font-family="monospace" font-weight="bold" fill="%2335D6E8" text-anchor="middle">F</text></svg>'>
 
-<style>.sk .cmd{direction:rtl;text-align:right;unicode-bidi:plaintext;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:18px;color:#F7F3EA;line-height:1.9;white-space:normal}.sk .cmd .txt{direction:rtl;text-align:right;white-space:pre-line}.sk .cmd .txt{display:block;margin-bottom:8px;font-size:18px!important;color:#F7F3EA!important;line-height:1.8}</style>
+<style>.sk .cmd{direction:rtl;text-align:right;unicode-bidi:plaintext;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:18px;color:#F7F3EA;line-height:1.9;white-space:normal}.sk .cmd .txt{direction:rtl;text-align:right;white-space:pre-line}.sk .cmd .txt{display:block;margin-bottom:8px;font-size:18px!important;color:#F7F3EA!important;line-height:1.8}
+html[data-lang="ar"] body [lang]:not([lang="ar"]),html[data-lang="en"] body [lang]:not([lang="en"]),html[data-lang="de"] body [lang]:not([lang="de"]){display:none !important}
+.sk [lang="en"] .cmd,.sk [lang="en"] .cmd .txt,.sk [lang="de"] .cmd,.sk [lang="de"] .cmd .txt{direction:ltr;text-align:left}
+.sk div[lang]{display:block}
+.lang-btn{font-family:var(--font-mono),'IBM Plex Sans Arabic',sans-serif;font-size:13.5px;border:1px solid rgba(53,214,232,.45);border-radius:999px;padding:4px 14px;color:var(--accent);background:transparent;cursor:pointer}
+.brandrow{flex-wrap:wrap}.brandrow nav{flex-wrap:wrap;align-items:center}</style>
 </head>
 
 <body>
-    <a class="skip" href="#cmds">تخطى للطلب</a>
+    <a class="skip" href="#cmds"><span lang="ar">تخطى للطلب</span><span lang="en">Skip to the prompt</span><span lang="de">Zum Prompt</span></a>
 
     <header>
         <div class="topline">
@@ -41,48 +56,58 @@
         <div class="wrap brandrow">
             <a class="wordmark" href="/">FreeKit<span class="sq" aria-hidden="true"></span></a>
             <nav aria-label="التنقل الرئيسي">
-                <a href="index.html">الرئيسية</a>
+                <span lang="ar" style="display:contents"><a href="index.html">الرئيسية</a>
                 <a href="tools.html">الأدوات</a>
                 <a href="skills.html">دليل السكلات</a>
                 <a href="scheduled-tasks.html">المهام المجدولة</a>
                 <a href="https://www.instagram.com/freekit2?igsi=MTd0MGFwcDRiYTl2cQ==" target="_blank"
-                    rel="noopener">تابعنا ↗</a>
+                    rel="noopener">تابعنا ↗</a></span><span lang="en"><a href="index.html">Home</a></span><span lang="de"><a href="index.html">Start</a></span><button class="lang-btn" type="button" data-l="ar">العربية</button><button class="lang-btn" type="button" data-l="en">EN</button><button class="lang-btn" type="button" data-l="de">DE</button>
             </nav>
         </div>
     </header>
 
     <main>
-<section class="hero wrap"><h1>أسئلة الامتحان، <em>جاهزة</em></h1>
-<p class="sub">من صفحات كتابك، ويا الجواب والدرجة ورقم الصفحة.</p></section>
-<section class="wrap sec" id="cmds"><div class="sec-head"><h2>الطلب</h2><p class="sec-sub">اضغط COPY والصقه، وبدّل المادة والصف.</p></div>
+<section class="hero wrap"><h1><span lang="ar">أسئلة الامتحان، <em>جاهزة</em></span><span lang="en">Your exam, <em>ready</em></span><span lang="de">Deine Klassenarbeit, <em>fertig</em></span></h1>
+<p class="sub"><span lang="ar">من صفحات كتابك، ويا الجواب والدرجة ورقم الصفحة.</span><span lang="en">From your textbook pages, with the answer, points and page number for every question.</span><span lang="de">Aus deinen Buchseiten, mit Antwort, Punkten und Seitenzahl zu jeder Frage.</span></p></section>
+<section class="wrap sec" id="cmds"><div class="sec-head"><h2><span lang="ar">الطلب</span><span lang="en">The prompt</span><span lang="de">Der Prompt</span></h2><p class="sec-sub"><span lang="ar">اضغط COPY والصقه، وبدّل المادة والصف.</span><span lang="en">Tap COPY, paste it, and fill in the subject and grade.</span><span lang="de">Tippe auf COPY, füge ihn ein und trag Fach und Klasse ein.</span></p></div>
 <div class="grid">
 <article class="sk" id="s-1"><div class="sk-top"><span class="cat mono">PROMPT</span><span class="num mono">01</span></div>
-<h3>أسئلة الامتحان</h3>
-<button class="cmd" type="button" data-cmd="هاي صور صفحات من كتاب [المادة]، للصف [الصف].&#10;اكتبلي امتحان من هاي الصفحات بس، ولا تضيف أي معلومة من برّاها.&#10;10 أسئلة: 3 سهلة، 4 متوسطة، 3 صعبة. المجموع 100 درجة.&#10;اكتب الأسئلة بالعربي الفصيح، وبلغة تناسب عمر الطلاب.&#10;بعد الأسئلة سوّيلي جدول إجابة: رقم السؤال، الجواب، الدرجة، ورقم الصفحة.&#10;إذا معلومة مو واضحة بالصورة، نبّهني ولا تخمّن."><span class="txt">هاي صور صفحات من كتاب [المادة]، للصف [الصف].
+<h3><span lang="ar">أسئلة الامتحان</span><span lang="en">The exam</span><span lang="de">Die Klassenarbeit</span></h3>
+<div lang="ar"><button class="cmd" type="button" data-cmd="هاي صور صفحات من كتاب [المادة]، للصف [الصف].&#10;اكتبلي امتحان من هاي الصفحات بس، ولا تضيف أي معلومة من برّاها.&#10;10 أسئلة: 3 سهلة، 4 متوسطة، 3 صعبة. المجموع 100 درجة.&#10;اكتب الأسئلة بالعربي الفصيح، وبلغة تناسب عمر الطلاب.&#10;بعد الأسئلة سوّيلي جدول إجابة: رقم السؤال، الجواب، الدرجة، ورقم الصفحة.&#10;إذا معلومة مو واضحة بالصورة، نبّهني ولا تخمّن."><span class="txt">هاي صور صفحات من كتاب [المادة]، للصف [الصف].
 اكتبلي امتحان من هاي الصفحات بس، ولا تضيف أي معلومة من برّاها.
 10 أسئلة: 3 سهلة، 4 متوسطة، 3 صعبة. المجموع 100 درجة.
 اكتب الأسئلة بالعربي الفصيح، وبلغة تناسب عمر الطلاب.
 بعد الأسئلة سوّيلي جدول إجابة: رقم السؤال، الجواب، الدرجة، ورقم الصفحة.
-إذا معلومة مو واضحة بالصورة، نبّهني ولا تخمّن.</span><span class="cp">COPY</span></button></article>
+إذا معلومة مو واضحة بالصورة، نبّهني ولا تخمّن.</span><span class="cp">COPY</span></button></div><div lang="en"><button class="cmd" type="button" data-cmd="These are photos of pages from a [subject] textbook, for grade [grade].&#10;Write an exam using only these pages. Do not add any information from outside them.&#10;10 questions: 3 easy, 4 medium, 3 hard. 100 points in total.&#10;Use clear language that fits the students&#x27; age.&#10;After the questions, make an answer key table: question number, answer, points, and page number.&#10;If anything in the photos is unclear, tell me. Do not guess."><span class="txt">These are photos of pages from a [subject] textbook, for grade [grade].
+Write an exam using only these pages. Do not add any information from outside them.
+10 questions: 3 easy, 4 medium, 3 hard. 100 points in total.
+Use clear language that fits the students' age.
+After the questions, make an answer key table: question number, answer, points, and page number.
+If anything in the photos is unclear, tell me. Do not guess.</span><span class="cp">COPY</span></button></div><div lang="de"><button class="cmd" type="button" data-cmd="Das sind Fotos von Seiten aus einem Schulbuch für [Fach], Klasse [Klasse].&#10;Erstell eine Klassenarbeit nur aus diesen Seiten. Füg nichts von außerhalb hinzu.&#10;10 Fragen: 3 leichte, 4 mittlere, 3 schwere. Insgesamt 100 Punkte.&#10;Formuliere klar und passend zum Alter der Klasse.&#10;Mach danach eine Lösungstabelle: Nummer der Frage, Antwort, Punkte und Seitenzahl.&#10;Wenn etwas auf den Fotos unklar ist, sag es mir. Rate nicht."><span class="txt">Das sind Fotos von Seiten aus einem Schulbuch für [Fach], Klasse [Klasse].
+Erstell eine Klassenarbeit nur aus diesen Seiten. Füg nichts von außerhalb hinzu.
+10 Fragen: 3 leichte, 4 mittlere, 3 schwere. Insgesamt 100 Punkte.
+Formuliere klar und passend zum Alter der Klasse.
+Mach danach eine Lösungstabelle: Nummer der Frage, Antwort, Punkte und Seitenzahl.
+Wenn etwas auf den Fotos unklar ist, sag es mir. Rate nicht.</span><span class="cp">COPY</span></button></div></article>
 <article class="sk" id="s-2"><div class="sk-top"><span class="cat mono">PROMPT</span><span class="num mono">02</span></div>
-<h3>نموذج ثاني</h3>
-<button class="cmd" type="button" data-cmd="سوّيلي نموذج «ب» من نفس الصفحات: أسئلة ثانية، بنفس المستوى ونفس الدرجات، ويا جدول الإجابة."><span class="txt">سوّيلي نموذج «ب» من نفس الصفحات: أسئلة ثانية، بنفس المستوى ونفس الدرجات، ويا جدول الإجابة.</span><span class="cp">COPY</span></button></article>
+<h3><span lang="ar">نموذج ثاني</span><span lang="en">Version B</span><span lang="de">Gruppe B</span></h3>
+<div lang="ar"><button class="cmd" type="button" data-cmd="سوّيلي نموذج «ب» من نفس الصفحات: أسئلة ثانية، بنفس المستوى ونفس الدرجات، ويا جدول الإجابة."><span class="txt">سوّيلي نموذج «ب» من نفس الصفحات: أسئلة ثانية، بنفس المستوى ونفس الدرجات، ويا جدول الإجابة.</span><span class="cp">COPY</span></button></div><div lang="en"><button class="cmd" type="button" data-cmd="Make a Version B from the same pages: different questions, same difficulty and same points, with an answer key table."><span class="txt">Make a Version B from the same pages: different questions, same difficulty and same points, with an answer key table.</span><span class="cp">COPY</span></button></div><div lang="de"><button class="cmd" type="button" data-cmd="Mach eine Gruppe B aus denselben Seiten: andere Fragen, gleich schwer, gleiche Punkte, mit Lösungstabelle."><span class="txt">Mach eine Gruppe B aus denselben Seiten: andere Fragen, gleich schwer, gleiche Punkte, mit Lösungstabelle.</span><span class="cp">COPY</span></button></div></article>
 </div></section>
-<section class="wrap sec" id="how"><div class="sec-head"><h2>شلون تستعمله</h2></div><div class="how">
-<div><span class="n mono">01</span><h3>صوّر الصفحات</h3><p>صور واضحة للصفحات الي تريد منها الأسئلة.</p></div>
-<div><span class="n mono">02</span><h3>ارفعها لـ Claude</h3><p>والصق الطلب وياها بنفس الرسالة.</p></div>
-<div><span class="n mono">03</span><h3>راجعها قبل الطبع</h3><p>رقم الصفحة يم كل جواب، فالمراجعة سريعة.</p></div>
+<section class="wrap sec" id="how"><div class="sec-head"><h2><span lang="ar">شلون تستعمله</span><span lang="en">How to use it</span><span lang="de">So geht’s</span></h2></div><div class="how">
+<div><span class="n mono">01</span><h3><span lang="ar">صوّر الصفحات</span><span lang="en">Snap the pages</span><span lang="de">Seiten fotografieren</span></h3><p><span lang="ar">صور واضحة للصفحات الي تريد منها الأسئلة.</span><span lang="en">Clear photos of the pages you want questions from.</span><span lang="de">Klare Fotos der Seiten, aus denen die Fragen kommen sollen.</span></p></div>
+<div><span class="n mono">02</span><h3><span lang="ar">ارفعها لـ Claude</span><span lang="en">Upload them to Claude</span><span lang="de">Bei Claude hochladen</span></h3><p><span lang="ar">والصق الطلب وياها بنفس الرسالة.</span><span lang="en">Paste the prompt in the same message.</span><span lang="de">Füge den Prompt in dieselbe Nachricht ein.</span></p></div>
+<div><span class="n mono">03</span><h3><span lang="ar">راجعها قبل الطبع</span><span lang="en">Check it before you print</span><span lang="de">Vor dem Drucken prüfen</span></h3><p><span lang="ar">رقم الصفحة يم كل جواب، فالمراجعة سريعة.</span><span lang="en">Every answer has its page number, so checking is quick.</span><span lang="de">Zu jeder Antwort steht die Seitenzahl. So geht das Prüfen schnell.</span></p></div>
 </div></section>
     </main>
 
     <footer>
         <div class="wrap">
             <div class="foot-row">
-                <span class="mono" dir="ltr">@freekit2</span>
+                <span class="mono" dir="ltr"><span lang="ar">@freekit2</span><span lang="en">@freekit_en</span><span lang="de">@freekit_de</span></span>
                 <span class="mono">freekit.me</span>
-                <span>أسئلة الامتحان، 2026-12-28</span>
+                <span lang="ar">أسئلة الامتحان، 2026-12-28</span><span lang="en">Exam prompt, 2026-12-28</span><span lang="de">Prompt für Klassenarbeiten, 2026-12-28</span>
             </div>
-            <p class="foot-lib"><a href="index.html">الرئيسية</a><a href="skills.html">دليل السكلات</a><a href="tools.html">مكتبة الأدوات</a>
+            <p class="foot-lib" lang="ar"><a href="index.html">الرئيسية</a><a href="skills.html">دليل السكلات</a><a href="tools.html">مكتبة الأدوات</a>
             </p>
         </div>
     </footer>
@@ -98,13 +123,22 @@
                 toast.classList.add('show');
                 setTimeout(function () { toast.classList.remove('show'); }, 1800);
             }
+            document.querySelectorAll('.lang-btn').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var h = document.documentElement, L = b.getAttribute('data-l');
+                    h.lang = L; h.dir = L === 'ar' ? 'rtl' : 'ltr'; h.setAttribute('data-lang', L);
+                    document.title = window.__fkTitles[L];
+                    var u = new URL(location.href); u.searchParams.set('lang', L);
+                    history.replaceState(null, '', u.pathname + u.search);
+                });
+            });
             document.querySelectorAll('.cmd').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     var text = btn.getAttribute('data-cmd') || '';
-                    var done = function () { showToast('تم النسخ'); };
+                    var done = function () { showToast({en: 'Copied', de: 'Kopiert', ar: 'تم النسخ'}[document.documentElement.lang]); };
                     if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).then(done).catch(function () { showToast('انسخ يدوياً'); });
-                    } else { showToast('انسخ يدوياً'); }
+                        navigator.clipboard.writeText(text).then(done).catch(function () { showToast({en: 'Copy it manually', de: 'Bitte manuell kopieren', ar: 'انسخ يدوياً'}[document.documentElement.lang]); });
+                    } else { showToast({en: 'Copy it manually', de: 'Bitte manuell kopieren', ar: 'انسخ يدوياً'}[document.documentElement.lang]); }
                 });
             });
         })();
