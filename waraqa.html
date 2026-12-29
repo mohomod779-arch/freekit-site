@@ -4,6 +4,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        (function () {
+            var L = 'ar';
+            try { if (new URLSearchParams(location.search).get('lang') === 'en') L = 'en'; } catch (e) { }
+            var h = document.documentElement;
+            h.lang = L; h.dir = (L === 'ar' ? 'rtl' : 'ltr'); h.setAttribute('data-lang', L);
+            window.__fkTitles = { ar: 'FreeKit | ورقة ابنك ويا كلود', en: 'FreeKit | Your kid\'s test, with Claude' };
+            document.addEventListener('DOMContentLoaded', function () { document.title = window.__fkTitles[L]; });
+        })();
+    </script>
     <title>FreeKit | ورقة ابنك ويا كلود</title>
     <meta name="description" content="طلبات جاهزة: صوّر ورقة ابنك، وكلود يطلّع الغلط الي يتكرر ويسويله خمس أسئلة عليه.">
     <meta property="og:type" content="article">
@@ -26,11 +36,16 @@
     <link rel="stylesheet" href="/assets/v3.css?v=3">
         <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%23060A14"/><text x="50" y="68" font-size="52" font-family="monospace" font-weight="bold" fill="%2335D6E8" text-anchor="middle">F</text></svg>'>
 
-<style>.sk .cmd{direction:rtl;text-align:right;unicode-bidi:plaintext;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:18px;color:#F7F3EA;line-height:1.9;white-space:normal}.sk .cmd .txt{direction:rtl;text-align:right;white-space:normal}.sk .cmd .txt{display:block;margin-bottom:8px;font-size:18px!important;color:#F7F3EA!important;line-height:1.8}</style>
+<style>.sk .cmd{direction:rtl;text-align:right;unicode-bidi:plaintext;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:18px;color:#F7F3EA;line-height:1.9;white-space:normal}.sk .cmd .txt{direction:rtl;text-align:right;white-space:normal}.sk .cmd .txt{display:block;margin-bottom:8px;font-size:18px!important;color:#F7F3EA!important;line-height:1.8}
+html[data-lang="ar"] body [lang="en"],html[data-lang="en"] body [lang="ar"]{display:none !important}
+.sk [lang="en"] .cmd,.sk [lang="en"] .cmd .txt{direction:ltr;text-align:left}
+.sk div[lang]{display:block}
+.lang-btn{font-family:var(--font-mono),'IBM Plex Sans Arabic',sans-serif;font-size:13.5px;border:1px solid rgba(53,214,232,.45);border-radius:999px;padding:4px 14px;color:var(--accent);background:transparent;cursor:pointer}
+.brandrow{flex-wrap:wrap}.brandrow nav{flex-wrap:wrap;align-items:center}</style>
 </head>
 
 <body>
-    <a class="skip" href="#cmds">تخطى للبرومت</a>
+    <a class="skip" href="#cmds"><span lang="ar">تخطى للطلبات</span><span lang="en">Skip to the prompt</span></a>
 
     <header>
         <div class="topline">
@@ -41,43 +56,43 @@
         <div class="wrap brandrow">
             <a class="wordmark" href="/">FreeKit<span class="sq" aria-hidden="true"></span></a>
             <nav aria-label="التنقل الرئيسي">
-                <a href="index.html">الرئيسية</a>
+                <span lang="ar" style="display:contents"><a href="index.html">الرئيسية</a>
                 <a href="tools.html">الأدوات</a>
                 <a href="skills.html">دليل السكلات</a>
                 <a href="scheduled-tasks.html">المهام المجدولة</a>
                 <a href="https://www.instagram.com/freekit2?igsi=MTd0MGFwcDRiYTl2cQ==" target="_blank"
-                    rel="noopener">تابعنا ↗</a>
+                    rel="noopener">تابعنا ↗</a></span><span lang="en"><a href="index.html">Home</a></span><button class="lang-btn" type="button" data-l="ar">العربية</button><button class="lang-btn" type="button" data-l="en">EN</button>
             </nav>
         </div>
     </header>
 
     <main>
-<section class="hero wrap"><h1>ورقة ابنك <em>ويا كلود</em></h1>
-<p class="sub">طلبين وصورة وحدة. يطلع الغلط الي يتكرر، ويتدرّب عليه.</p></section>
-<section class="wrap sec" id="cmds"><div class="sec-head"><h2>الطلبات</h2><p class="sec-sub">اضغط COPY والصقه.</p></div>
+<section class="hero wrap"><h1><span lang="ar">ورقة ابنك <em>ويا كلود</em></span><span lang="en">Your kid's test, <em>with Claude</em></span></h1>
+<p class="sub"><span lang="ar">طلبين وصورة وحدة. يطلع الغلط الي يتكرر، ويتدرّب عليه.</span><span lang="en">Two prompts and one photo. Find the mistake that keeps repeating, then practice it.</span></p></section>
+<section class="wrap sec" id="cmds"><div class="sec-head"><h2><span lang="ar">الطلبات</span><span lang="en">The prompts</span></h2><p class="sec-sub"><span lang="ar">اضغط COPY والصقه.</span><span lang="en">Tap COPY and paste it.</span></p></div>
 <div class="grid">
 <article class="sk" id="s-1"><div class="sk-top"><span class="cat mono">PROMPT</span><span class="num mono">01</span></div>
-<h3>شنو الغلط الي يتكرر؟</h3>
-<button class="cmd" type="button" data-cmd="طلّع كل غلط بالورقة، وگلّي شنو الغلط الي يتكرر."><span class="txt">طلّع كل غلط بالورقة، وگلّي شنو الغلط الي يتكرر.</span><span class="cp">COPY</span></button></article>
+<h3><span lang="ar">شنو الغلط الي يتكرر؟</span><span lang="en">Which mistake keeps repeating?</span></h3>
+<div lang="ar"><button class="cmd" type="button" data-cmd="طلّع كل غلط بالورقة، وگلّي شنو الغلط الي يتكرر."><span class="txt">طلّع كل غلط بالورقة، وگلّي شنو الغلط الي يتكرر.</span><span class="cp">COPY</span></button></div><div lang="en"><button class="cmd" type="button" data-cmd="Find every mistake on this page, and tell me which one keeps repeating."><span class="txt">Find every mistake on this page, and tell me which one keeps repeating.</span><span class="cp">COPY</span></button></div></article>
 <article class="sk" id="s-2"><div class="sk-top"><span class="cat mono">PROMPT</span><span class="num mono">02</span></div>
-<h3>خمس أسئلة على نفس الغلط</h3>
-<button class="cmd" type="button" data-cmd="سوّيله خمس أسئلة على هالغلط بس، من السهل للصعب."><span class="txt">سوّيله خمس أسئلة على هالغلط بس، من السهل للصعب.</span><span class="cp">COPY</span></button></article>
+<h3><span lang="ar">خمس أسئلة على نفس الغلط</span><span lang="en">Five questions on that mistake</span></h3>
+<div lang="ar"><button class="cmd" type="button" data-cmd="سوّيله خمس أسئلة على هالغلط بس، من السهل للصعب."><span class="txt">سوّيله خمس أسئلة على هالغلط بس، من السهل للصعب.</span><span class="cp">COPY</span></button></div><div lang="en"><button class="cmd" type="button" data-cmd="Make five questions on that mistake only, from easy to hard."><span class="txt">Make five questions on that mistake only, from easy to hard.</span><span class="cp">COPY</span></button></div></article>
 </div></section>
-<section class="wrap sec" id="how"><div class="sec-head"><h2>شلون تستعملها</h2></div><div class="how">
-<div><span class="n mono">01</span><h3>صوّر الورقة</h3><p>من فوگ، بضوء زين، والورقة كلها مبينة.</p></div>
-<div><span class="n mono">02</span><h3>ارفعها لكلود</h3><p>اختار Sonnet من قائمة الموديلات، والصق الطلب الأول. لا تستعمل Haiku: بتجربتنا غلط بقراية الورقة.</p></div>
-<div><span class="n mono">03</span><h3>كمّل بالثاني</h3><p>بنفس المحادثة بعد ما يجاوبك. راجع الجواب ويا الورقة قبل ما تنطي الأسئلة لابنك.</p></div>
+<section class="wrap sec" id="how"><div class="sec-head"><h2><span lang="ar">شلون تستعملها</span><span lang="en">How to use them</span></h2></div><div class="how">
+<div><span class="n mono">01</span><h3><span lang="ar">صوّر الورقة</span><span lang="en">Snap the test</span></h3><p><span lang="ar">من فوگ، بضوء زين، والورقة كلها مبينة.</span><span lang="en">From above, in good light, with the whole page visible.</span></p></div>
+<div><span class="n mono">02</span><h3><span lang="ar">ارفعها لكلود</span><span lang="en">Upload it to Claude</span></h3><p><span lang="ar">اختار Sonnet من قائمة الموديلات، والصق الطلب الأول. لا تستعمل Haiku: بتجربتنا غلط بقراية الورقة.</span><span lang="en">Pick Sonnet in the model menu and paste the first prompt. Avoid Haiku: it misread the page in our test.</span></p></div>
+<div><span class="n mono">03</span><h3><span lang="ar">كمّل بالثاني</span><span lang="en">Then the second prompt</span></h3><p><span lang="ar">بنفس المحادثة بعد ما يجاوبك. راجع الجواب ويا الورقة قبل ما تنطي الأسئلة لابنك.</span><span lang="en">In the same chat, after it answers. Check the answer against the page before you give your kid the questions.</span></p></div>
 </div></section>
     </main>
 
     <footer>
         <div class="wrap">
             <div class="foot-row">
-                <span class="mono" dir="ltr">@freekit2</span>
+                <span class="mono" dir="ltr"><span lang="ar">@freekit2</span><span lang="en">@freekit_en</span></span>
                 <span class="mono">freekit.me</span>
-                <span>ورقة ابنك، 2026-12-29</span>
+                <span lang="ar">ورقة ابنك، 2026-12-29</span><span lang="en">Test prompts, 2026-12-29</span>
             </div>
-            <p class="foot-lib"><a href="index.html">الرئيسية</a><a href="skills.html">دليل السكلات</a><a href="tools.html">مكتبة الأدوات</a>
+            <p class="foot-lib" lang="ar"><a href="index.html">الرئيسية</a><a href="skills.html">دليل السكلات</a><a href="tools.html">مكتبة الأدوات</a>
             </p>
         </div>
     </footer>
@@ -93,6 +108,15 @@
                 toast.classList.add('show');
                 setTimeout(function () { toast.classList.remove('show'); }, 1800);
             }
+            document.querySelectorAll('.lang-btn').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var h = document.documentElement, L = b.getAttribute('data-l');
+                    h.lang = L; h.dir = L === 'ar' ? 'rtl' : 'ltr'; h.setAttribute('data-lang', L);
+                    document.title = window.__fkTitles[L];
+                    var u = new URL(location.href); u.searchParams.set('lang', L);
+                    history.replaceState(null, '', u.pathname + u.search);
+                });
+            });
             document.querySelectorAll('.cmd').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     var src = btn.getAttribute('data-src');
@@ -102,10 +126,10 @@
                         a.value = text; a.style.position = 'fixed'; a.style.opacity = '0';
                         document.body.appendChild(a); a.focus(); a.select(); a.setSelectionRange(0, text.length);
                         var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-                        a.remove(); showToast(ok ? 'تم النسخ' : 'ما انتسخ، افتح الصفحة بالمتصفح');
+                        a.remove(); showToast(document.documentElement.lang === 'en' ? (ok ? 'Copied' : 'Not copied. Open this page in your browser') : (ok ? 'تم النسخ' : 'ما انتسخ، افتح الصفحة بالمتصفح'));
                     };
                     if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).then(function () { showToast('تم النسخ'); }).catch(old);
+                        navigator.clipboard.writeText(text).then(function () { showToast(document.documentElement.lang === 'en' ? 'Copied' : 'تم النسخ'); }).catch(old);
                     } else { old(); }
                 });
             });
