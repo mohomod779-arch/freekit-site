@@ -180,7 +180,7 @@ gl_FragColor=vec4(o,1.);
     if (G.night === 1) { if (!G.last) call(); return calmDown(9); } if (cur() === 'escort') { hunt(16); return calmDown(.6); }
     const o = ['flash', 'behind', 'call', 'hunt'].filter(k => k !== G.last), k = o[Math.random() * o.length | 0]; calmDown(); ({ flash: () => flash(2.7, () => Math.random() < .65 && hunt()), behind, call, hunt: () => { G.last = 'hunt'; hunt(17); } })[k]();
   }
-  G.scare = { flash, hunt, behind, call }; G.target = target; // for tests
+  G.scare = { flash, hunt, behind, call }; G.target = target; G.win = won; // for tests
 
   function moveHim(dt) {
     const dx = A.x - me.x, dy = A.y - me.y, d = A.d = Math.hypot(dx, dy) || .01, R = Math.hypot(me.x, me.y), still = Math.hypot(me.vx, me.vy) < .2; A.t = (A.t || 0) + dt;
@@ -244,7 +244,7 @@ gl_FragColor=vec4(o,1.);
   }
   function marker() {
     const g = target(); mk.hidden = !g; if (!g) return; const d = dist(g[0], g[1]); mv3.copy(at(g[0], g[1], g[2])).applyMatrix4(cam.matrixWorldInverse); const back = mv3.z > -.1, X0 = mv3.x; mv3.applyMatrix4(cam.projectionMatrix);
-    let x = back ? Math.sign(X0 || 1) * 2 : mv3.x, y = back ? 0 : mv3.y; const off = Math.abs(x) > .86; x = clamp(x, -.84, .84); y = clamp(y, -.42, .55); mk.style.transform = `translate(${((x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - y) / 2 * innerHeight).toFixed(1)}px)`;
+    let x = back ? Math.sign(X0 || 1) * 2 : mv3.x, y = back ? 0 : mv3.y; const off = Math.abs(x) > .86; x = clamp(x, -.84, .84); y = clamp(y, -.42, .55); mk.style.transform = `translate(${((x + 1) / 2 * VP.w).toFixed(1)}px,${((1 - y) / 2 * VP.h).toFixed(1)}px)`;
     const s = off ? (x > 0 ? '▶' : '◀') : '▼', m = d > 3 ? `${Math.round(d)} م` : ''; if (mk.dataset.s !== s + m) { mk.dataset.s = s + m; mk.firstChild.textContent = s; mk.lastChild.textContent = m; }
   }
 

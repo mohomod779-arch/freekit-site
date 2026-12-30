@@ -1,12 +1,13 @@
 // «أبو فانوس»: horror game on top of the «كعدة بالبر» camp; the story and the light live in game.js. Light is baked in Blender into 3 channels per texel: R = fire, G = moon + sky, B = lamps.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { VP, fit, goFull } from './view.js';
 import { game } from './game.js';
 import { loadJinn } from './jinn.js';
 import { person } from './people.js';
 import { world, dune, RIPPLE, LAND } from './world.js';
 const $ = i => document.getElementById(i), touch = matchMedia('(pointer:coarse)').matches, V3 = THREE.Vector3;
-if (!touch) $('how').textContent = 'امشي بـWASD أو الأسهم، واسحب بالماوس حتى تتلفّت.';
+if (!touch) $('turn').hidden = true, $('how').textContent = 'امشي بـWASD أو الأسهم، واسحب بالماوس حتى تتلفّت.';
 
 // ---------- loading with real progress ----------
 const FILES = ['geo.bin', 'geo.json', 'light.json', 'static_c.jpg', 'static_l.jpg', 'sq_c.jpg', 'sq_l.jpg', 'rg_c.jpg', 'rg_l.jpg', 'env.jpg', 'bush.jpg'], TOTAL = 17.3e6;
@@ -157,8 +158,8 @@ function solid() {
 }
 addEventListener('keydown', e => { key[e.code] = 1; if (e.code === 'KeyC') sit(); if (run && !e.repeat) G.key(e.code, 1); }); addEventListener('keyup', e => { key[e.code] = 0; if (run) G.key(e.code, 0); }); addEventListener('blur', () => { for (const k in key) key[k] = 0; });
 const cv = $('c'), P = new Map(), st = $('stick');
-cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); const mode = e.pointerType !== 'mouse' && e.clientX < innerWidth / 2 && ![...P.values()].some(p => p.m) ? 1 : 0; P.set(e.pointerId, { m: mode, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }); if (mode) { st.style.cssText = `display:block;left:${e.clientX}px;top:${e.clientY}px`; } });
-cv.addEventListener('pointermove', e => { const p = P.get(e.pointerId); if (!p) return; if (p.m) { let dx = e.clientX - p.x0, dy = e.clientY - p.y0; const l = Math.hypot(dx, dy), k = l > 48 ? 48 / l : 1; dx *= k; dy *= k; mv.x = dx / 48; mv.y = -dy / 48; st.firstChild.style.transform = `translate(${dx}px,${dy}px)`; } else { const k = e.pointerType === 'mouse' ? .0032 : .0052; me.yaw -= (e.clientX - p.x) * k; me.pitch = Math.max(-1.3, Math.min(1.4, me.pitch - (e.clientY - p.y) * k)); } p.x = e.clientX; p.y = e.clientY; });
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); const X = VP.x(e), Y = VP.y(e); const mode = e.pointerType !== 'mouse' && X < VP.w / 2 && ![...P.values()].some(p => p.m) ? 1 : 0; P.set(e.pointerId, { m: mode, x: X, y: Y, x0: X, y0: Y }); if (mode) { st.style.cssText = `display:block;left:${X}px;top:${Y}px`; } });
+cv.addEventListener('pointermove', e => { const p = P.get(e.pointerId); if (!p) return; const X = VP.x(e), Y = VP.y(e); if (p.m) { let dx = X - p.x0, dy = Y - p.y0; const l = Math.hypot(dx, dy), k = l > 48 ? 48 / l : 1; dx *= k; dy *= k; mv.x = dx / 48; mv.y = -dy / 48; st.firstChild.style.transform = `translate(${dx}px,${dy}px)`; } else { const k = e.pointerType === 'mouse' ? .0032 : .0052; me.yaw -= (X - p.x) * k; me.pitch = Math.max(-1.3, Math.min(1.4, me.pitch - (Y - p.y) * k)); } p.x = X; p.y = Y; });
 for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => { const p = P.get(e.pointerId); P.delete(e.pointerId); if (p?.m) { mv.x = mv.y = 0; st.style.display = 'none'; st.firstChild.style.transform = ''; } });
 function sit() { if (G.lock) return; me.sit = !me.sit; $('sit').textContent = me.sit ? 'قوم' : 'اكعد'; $('sit').setAttribute('aria-pressed', me.sit); }
 $('sit').onclick = sit;
@@ -168,8 +169,8 @@ const G = game({ THREE, $, scene, cam, U, me, mv, ground, w, BL, info, bulbM, P:
 
 // ---------- loop with automatic resolution ----------
 let low = 0, run = false, dpr = Math.min(devicePixelRatio, touch ? 1.5 : 2), last = performance.now(), acc = 0, fr = 0;
-function size() { R.setPixelRatio(dpr); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 74 : 58; cam.updateProjectionMatrix(); for (const p of scene.userData.px) p.value = dpr * (innerHeight > 900 ? 1.15 : 1); }
-addEventListener('resize', size); size();
+function size() { R.setPixelRatio(dpr); R.setSize(VP.w, VP.h, false); cam.aspect = VP.w / VP.h; cam.fov = cam.aspect < 1 ? 74 : 58; cam.updateProjectionMatrix(); for (const p of scene.userData.px) p.value = dpr * (VP.h > 900 ? 1.15 : 1); }
+VP.on.push(size); size();
 const n1 = (t, s) => Math.sin(t * 1.7 + s) * .5 + Math.sin(t * 2.9 + s * 2.1) * .3 + Math.sin(t * 5.3 + s * 3.7) * .2;
 function frame(now) {
   if (!window.camp?.hold) requestAnimationFrame(frame); const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); acc += now - last; fr++; last = now; const t = U.t.value += dt;
@@ -186,5 +187,5 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 $('bar').firstChild.style.width = '100%'; $('go').disabled = false; $('go').textContent = G.saved > 1 ? `كمّل من الليلة ${G.saved}` : 'ابدي الليلة 1';
-const begin = () => { $('gate').classList.add('off'); $('hud').classList.add('on'); run = true; G.start(); }; $('go').onclick = begin;
+const begin = () => { VP.play = true; fit(); goFull(); $('gate').classList.add('off'); $('hud').classList.add('on'); run = true; G.start(); }; $('go').onclick = begin;
 window.camp = { G, WD, ground, scene, cam, me, U, R, frame, go: () => $('go').click() };   // for tests
